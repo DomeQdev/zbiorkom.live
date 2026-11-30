@@ -1,0 +1,505 @@
+@keyframes xmasTwinkle {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.55;
+    }
+}
+
+@keyframes xmasFlake {
+    0% {
+        transform: translateY(-4px);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(26px);
+        opacity: 0;
+    }
+}
+
+.xmas-lights {
+    position: relative;
+    height: 26px;
+    pointer-events: none;
+}
+
+.xmas-lights svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.xmas-lights path {
+    fill: none;
+    stroke: #3d4a3f;
+    stroke-width: 1.5px;
+}
+
+.xmas-lights i {
+    position: absolute;
+    top: 50%;
+    width: 8px;
+    height: 11px;
+    margin-left: -4px;
+    border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+    background: var(--bulb);
+    box-shadow: 0 0 6px var(--bulb);
+    animation: xmasTwinkle 1.8s ease-in-out infinite;
+}
+
+.xmas-lights i::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 2px;
+    width: 4px;
+    height: 3px;
+    border-radius: 1px;
+    background: #3d4a3f;
+}
+
+.vehicle.christmas {
+    margin-bottom: 8px;
+}
+
+.vehicle.christmas .xmas-snowcap {
+    position: absolute;
+    top: -4px;
+    left: -2px;
+    width: calc(100% + 4px);
+    height: 9px;
+    pointer-events: none;
+    fill: #fff;
+}
+
+.vehicle.christmas .xmas-marker-lights {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    bottom: -11px;
+    height: 11px;
+}
+
+.vehicle.christmas .xmas-marker-lights i {
+    width: 5px;
+    height: 7px;
+    margin-left: -2.5px;
+    top: 42%;
+    box-shadow: 0 0 4px var(--bulb);
+}
+
+.vehicle.christmas .xmas-marker-lights i::before {
+    top: -2px;
+    left: 1px;
+    width: 3px;
+    height: 2px;
+}
+
+.vehicle.christmas .xmas-marker-lights path {
+    stroke-width: 1px;
+}
+
+.vehicle.christmas .xmas-flake {
+    position: absolute;
+    top: -22px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(60, 90, 130, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    animation: xmasFlake 2.4s linear infinite;
+}
+
+.xmas-snowfall {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.xmas-page-lights {
+    position: absolute;
+    top: -3px;
+    left: -12px;
+    right: -12px;
+}
+
+body.xmas-body #root {
+    position: static;
+    height: auto;
+    overflow: visible;
+}
+
+.xmas-card,
+.MuiButtonBase-root.xmas-card {
+    border-radius: 26px;
+    background-color: var(--xmas-surface);
+    color: var(--xmas-text);
+}
+
+.xmas-name {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.xmas-muted {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--xmas-muted);
+}
+
+.xmas-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+.xmas-row b {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.MuiButton-root.xmas-button {
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    background-color: var(--xmas-chip);
+    color: var(--xmas-on-chip);
+}
+
+.MuiButton-root.xmas-button.primary {
+    background-color: var(--xmas-primary);
+    color: var(--xmas-on-primary);
+}
+
+.MuiButton-root.xmas-button.Mui-disabled {
+    opacity: 0.4;
+}
+
+.MuiIconButton-root.xmas-round {
+    background-color: var(--xmas-surface);
+    color: var(--xmas-text);
+}
+
+.xmas-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--xmas-chip);
+    color: var(--xmas-on-chip);
+}
+
+.xmas-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.xmas-overlay-lights {
+    position: absolute;
+    top: -4px;
+    left: -8px;
+    right: -8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xmas-lights i,
+    .xmas-live::before,
+    .vehicle.christmas .xmas-flake {
+        animation: none;
+    }
+}
+
+@keyframes xmasPulse {
+    0% {
+        box-shadow: 0 0 0 0 currentColor;
+    }
+    100% {
+        box-shadow: 0 0 0 7px transparent;
+    }
+}
+
+.MuiDialog-paper.xmas-dialog {
+    position: relative;
+    overflow: hidden;
+}
+
+.xmas-dialog-lights {
+    z-index: 1;
+    flex-shrink: 0;
+    margin: -14px -6px -2px;
+}
+
+.xmas-dialog-card {
+    margin: 8px 12px;
+    padding: 8px 8px 12px;
+}
+
+.MuiButtonBase-root.xmas-photo {
+    display: flex;
+    width: 100%;
+    border-radius: 18px;
+}
+
+.xmas-photos {
+    display: flex;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.xmas-photos::-webkit-scrollbar {
+    display: none;
+}
+
+.xmas-photos img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    scroll-snap-align: start;
+}
+
+.xmas-photo-footer {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.xmas-credit {
+    min-width: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background-color: var(--xmas-bg);
+    color: var(--xmas-text);
+}
+
+.xmas-dots {
+    display: flex;
+    flex-shrink: 0;
+    gap: 5px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    background-color: var(--xmas-bg);
+    pointer-events: auto;
+}
+
+.xmas-dots i {
+    cursor: pointer;
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background-color: var(--xmas-muted);
+    opacity: 0.5;
+    transition:
+        width 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.xmas-dots i.on {
+    width: 16px;
+    background-color: var(--xmas-primary);
+    opacity: 1;
+}
+
+.MuiButtonBase-root.xmas-photo.empty {
+    flex-direction: column;
+    gap: 10px;
+    aspect-ratio: auto;
+    padding: 24px 16px;
+    background-color: var(--xmas-bg);
+}
+
+.xmas-live {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px 5px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    background-color: var(--xmas-primary);
+    color: var(--xmas-on-primary);
+}
+
+.xmas-live::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+    animation: xmasPulse 1.4s ease-out infinite;
+}
+
+.xmas-photo-wrap {
+    position: relative;
+}
+
+.xmas-photo-wrap .MuiIconButton-root.xmas-round {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: var(--xmas-chip);
+    color: var(--xmas-on-chip);
+}
+
+.xmas-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    scroll-margin-top: 16px;
+}
+
+.xmas-section-title {
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--xmas-muted);
+}
+
+.xmas-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.xmas-segment,
+.MuiButtonBase-root.xmas-segment {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    min-height: 56px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    text-align: left;
+    background-color: var(--xmas-surface);
+    color: var(--xmas-text);
+}
+
+.xmas-segment:first-child {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.xmas-segment:last-child {
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.xmas-segment.photo {
+    padding: 0;
+    overflow: hidden;
+}
+
+.xmas-segment.photo .xmas-photos,
+.xmas-segment.photo .MuiButtonBase-root.xmas-photo {
+    border-radius: 0;
+}
+
+.xmas-segment.photo .MuiButtonBase-root.xmas-photo.empty {
+    background-color: transparent;
+}
+
+.xmas-segment.photo .xmas-photo-wrap {
+    width: 100%;
+}
+
+.xmas-segment.history {
+    display: block;
+    padding: 4px 0;
+}
+
+.xmas-segment.history .execCard {
+    margin: 8px;
+    --exec-surface: var(--xmas-bg) !important; /* Execution sets it inline */
+}
+
+.xmas-segment.history > .xmas-muted {
+    display: block;
+    padding: 12px 16px;
+}
+
+.xmas-segment.info {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px;
+}
+
+.xmas-button-group {
+    display: flex;
+    gap: 2px;
+    margin-top: 6px;
+}
+
+.xmas-button-group .MuiButtonBase-root {
+    flex: 1;
+    gap: 8px;
+    height: 48px;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    background-color: var(--xmas-chip);
+    color: var(--xmas-on-chip);
+    transition: border-radius 0.2s ease;
+}
+
+.xmas-button-group .MuiButtonBase-root:only-child {
+    border-radius: 24px;
+}
+
+.xmas-button-group .MuiButtonBase-root:first-child:not(:only-child) {
+    border-radius: 24px 8px 8px 24px;
+}
+
+.xmas-button-group .MuiButtonBase-root:last-child:not(:only-child) {
+    border-radius: 8px 24px 24px 8px;
+}
+
+.xmas-button-group .MuiButtonBase-root.primary,
+.xmas-button-group .MuiButtonBase-root.selected {
+    background-color: var(--xmas-primary);
+    color: var(--xmas-on-primary);
+}
+
+.xmas-button-group .MuiButtonBase-root.selected {
+    border-radius: 24px;
+}

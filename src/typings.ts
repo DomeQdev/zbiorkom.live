@@ -585,6 +585,41 @@ declare global {
     var Gay: Gay;
 }
 
+export type ChristmasPhoto = {
+    id: string;
+    file: string;
+    author: string;
+    description: string;
+    createdAt: number;
+};
+
+export type ChristmasVehicle = {
+    city: string;
+    id: string;
+    name: string;
+    model: string;
+    position: Vehicle | null;
+    headsign: string;
+    photos: ChristmasPhoto[]; // the main one first
+};
+
+export type ChristmasPage = {
+    id: string;
+    name: string;
+    cities: string[];
+    vehicles: ChristmasVehicle[];
+};
+
+export type ChristmasLastSeen = {
+    city: string;
+    id: string;
+    timestamp: number;
+    location: Location;
+    route: string;
+    brigade: string;
+    stop: string;
+};
+
 export enum EStopDepartureStatus {
     Scheduled,
     OnTrip,

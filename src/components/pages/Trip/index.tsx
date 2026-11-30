@@ -11,6 +11,9 @@ import { useShallow } from "zustand/react/shallow";
 import { useQueryTrip } from "@/hooks/useQueryTrip";
 import { getCityFromUrl, getSheetHeight, parseVehicleId } from "@/util/tools";
 import { useFollowStore } from "@/hooks/useFollowStore";
+import { christmasKey, useChristmasKeys } from "@/hooks/useQueryChristmas";
+import ChristmasLights from "@/christmas/ChristmasLights";
+import Snowfall from "@/christmas/Snowfall";
 
 export default memo(() => {
     const [vehicleData, tripData, rawSequence, stopUpdates, fresh, itinerary, setFresh] = useVehicleStore(
@@ -36,6 +39,9 @@ export default memo(() => {
     const { city, trip, vehicle } = useParams();
     const { current: map } = useMap();
     const cityId = getCityFromUrl(city);
+    const christmas = useChristmasKeys().has(
+        christmasKey(vehicleData?.[EVehicle.city] || "", vehicleData?.[EVehicle.id] || ""),
+    );
 
     const { refetch, isLoading } = useQueryTrip({
         city: cityId,
@@ -155,7 +161,18 @@ export default memo(() => {
                     vehicle={vehicleData}
                     showBrigade={localStorage.getItem("brigade") === "true"}
                     showFleet={localStorage.getItem("fleet") === "true"}
+                    christmas={christmas}
                 />
+            )}
+
+            {christmas && (
+                <div className="xmas-overlay">
+                    <Snowfall />
+                    <ChristmasLights
+                        bulbs={Math.round(window.innerWidth / 48)}
+                        className="xmas-overlay-lights"
+                    />
+                </div>
             )}
 
             <Outlet />

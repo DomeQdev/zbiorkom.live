@@ -256,5 +256,47 @@
                 "message": "Nie udało się załadować mapy. Spróbuj ponownie."
             }
         }
+    },
+    "Christmas": {
+        "title": "Świąteczne pojazdy",
+        "live": "Na żywo",
+        "lead": "Sprawdź na żywo, gdzie jeżdżą świąteczne tramwaje, autobusy i pociągi, i zobacz, gdzie były wcześniej.",
+        "notSeenYet": "Jeszcze nie wyjechał w tym sezonie",
+        "brigade": "Brygada {{brigade}}",
+        "lastSeen": "Ostatnio {{when}}",
+        "lastSeenStop": "przy {{stop}}",
+        "today": "dziś o {{time}}",
+        "yesterday": "wczoraj o {{time}}",
+        "followLive": "Śledź na żywo",
+        "onMap": "Na mapie",
+        "openMap": "Otwórz mapę",
+        "addPhoto": "Dodaj zdjęcie",
+        "close": "Zamknij",
+        "firstPhoto": "Nie mamy jeszcze jego zdjęcia",
+        "history": "Gdzie jeździł",
+        "archive": "Archiwum",
+        "noHistory": "Brak przejazdów z ostatnich dni.",
+        "appTitle": "Cała komunikacja na żywo",
+        "appText": "zbiorkom.live pokazuje na mapie każdy autobus, tramwaj i pociąg, odjazdy z przystanków i opóźnienia.",
+        "pageNotFound": "Nie znaleźliśmy takiej strony świątecznych pojazdów.",
+        "uploadTitle": "Wyślij zdjęcie",
+        "pickPhoto": "Wybierz lub zrób zdjęcie",
+        "vehicle": "Pojazd",
+        "author": "Twój nick",
+        "description": "Opis (opcjonalnie)",
+        "consent": "To moje zdjęcie i zgadzam się na jego publikację na zbiorkom.live z moim nickiem.",
+        "send": "Wyślij zdjęcie",
+        "sending": "Wysyłam…",
+        "sentTitle": "Dzięki, {{author}}!",
+        "sentText": "Zdjęcie pojawi się na stronie, gdy je zaakceptujemy.",
+        "errors": {
+            "TOO_MANY_PHOTOS": "Wysłano już dużo zdjęć. Spróbuj ponownie za godzinę.",
+            "INVALID_PHOTO": "Nie udało się przygotować tego zdjęcia. Spróbuj innego pliku.",
+            "INVALID_TEXT": "Uzupełnij nick (do 32 znaków).",
+            "MODERATION_UNAVAILABLE": "Nie możemy teraz przyjąć zdjęcia. Spróbuj za chwilę.",
+            "UNKNOWN_ERROR": "Coś poszło nie tak. Spróbuj ponownie."
+        },
+        "photoBy": "fot. {{author}}",
+        "allTrips": "Pokaż wszystkie kursy ({{count}})"
     }
 }

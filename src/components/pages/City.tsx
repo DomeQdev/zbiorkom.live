@@ -3,10 +3,14 @@ import { LayersOutlined, Search, StarOutline } from "@mui/icons-material";
 import Markers from "@/map/Markers";
 import { Fab } from "@mui/material";
 import Helm from "@/util/Helm";
+import { useQueryChristmasPages } from "@/hooks/useQueryChristmas";
+import ChristmasTree from "@/christmas/ChristmasTree";
 
 export default () => {
     const navigate = useNavigate();
     const { city } = useParams();
+    const { data: christmasPages } = useQueryChristmasPages();
+    const hasChristmas = christmasPages?.some((page) => page.cities.includes(city!) && page.vehicles.length);
 
     return (
         <>
@@ -38,6 +42,17 @@ export default () => {
             >
                 <LayersOutlined />
             </Fab>
+
+            {hasChristmas && (
+                <Fab
+                    sx={{ position: "absolute", right: 16, top: 16 * 13 }}
+                    color="primary"
+                    size="small"
+                    onClick={() => navigate(`/${city}/christmas`)}
+                >
+                    <ChristmasTree />
+                </Fab>
+            )}
 
             <Markers city={city!} />
 
