@@ -119,6 +119,17 @@
     animation: xmasFlake 2.4s linear infinite;
 }
 
+/* the dark map inverts .maplibregl-canvas-container, markers included, so snow has to be
+   black here to come out white; the dark-blue outline would turn into a light halo */
+.map-dark .vehicle.christmas .xmas-snowcap {
+    fill: #000;
+}
+
+.map-dark .vehicle.christmas .xmas-flake {
+    background: #000;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+}
+
 .xmas-snowfall {
     position: absolute;
     inset: 0;

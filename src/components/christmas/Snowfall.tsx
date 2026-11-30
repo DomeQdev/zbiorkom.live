@@ -2,6 +2,22 @@ import { memo, useEffect, useRef } from "react";
 
 type Flake = { x: number; y: number; radius: number; speed: number; drift: number; phase: number };
 
+// one soft, slightly cool flake drawn once and stamped everywhere — hard pure-white discs look harsh on dark surfaces
+const SPRITE_SIZE = 32;
+const sprite = (() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = SPRITE_SIZE;
+    const context = canvas.getContext("2d")!;
+    const half = SPRITE_SIZE / 2;
+    const gradient = context.createRadialGradient(half, half, 0, half, half, half);
+    gradient.addColorStop(0, "rgba(240, 246, 255, 1)");
+    gradient.addColorStop(0.45, "rgba(228, 238, 252, 0.75)");
+    gradient.addColorStop(1, "rgba(220, 232, 250, 0)");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, SPRITE_SIZE, SPRITE_SIZE);
+    return canvas;
+})();
+
 export default memo(({ density = 1 }: { density?: number }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -44,22 +60,19 @@ export default memo(({ density = 1 }: { density?: number }) => {
                     }
                 }
 
-                context.globalAlpha = 0.35 + flake.radius / 5;
-                context.beginPath();
-                context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-                context.fill();
+                const size = flake.radius * 2.6;
+                context.globalAlpha = 0.3 + flake.radius / 9;
+                context.drawImage(sprite, flake.x - size / 2, flake.y - size / 2, size, size);
             }
 
             if (!reduceMotion) frame = requestAnimationFrame(draw);
         };
 
-        context.fillStyle = "#ffffff";
         resize();
         frame = requestAnimationFrame(draw);
 
         const observer = new ResizeObserver(() => {
             resize();
-            context.fillStyle = "#ffffff";
             if (reduceMotion) draw(0);
         });
         observer.observe(canvas);
