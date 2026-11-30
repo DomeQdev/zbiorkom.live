@@ -236,6 +236,11 @@
         "layers": "Layers",
         "darkMode": "Dark mode"
     },
+    "Attribution": {
+        "attributions": "Attributions",
+        "map": "Map",
+        "data": "Data"
+    },
     "Backend": {
         "error": {
             "retry": "Try again",

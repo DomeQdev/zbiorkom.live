@@ -120,6 +120,14 @@ export enum EStop {
     exits = 9,
 }
 
+export type Attribution = [publisher: string, url: string, license: string];
+
+export enum EAttribution {
+    publisher = 0,
+    url = 1,
+    license = 2,
+}
+
 export type StopExit = [name: string, location: Location];
 
 export enum EStopExit {

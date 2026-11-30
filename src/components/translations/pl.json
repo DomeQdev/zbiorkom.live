@@ -240,6 +240,11 @@
         "layers": "Warstwy",
         "darkMode": "Ciemny motyw"
     },
+    "Attribution": {
+        "attributions": "Atrybucje",
+        "map": "Mapa",
+        "data": "Dane"
+    },
     "Backend": {
         "error": {
             "retry": "Spróbuj ponownie",

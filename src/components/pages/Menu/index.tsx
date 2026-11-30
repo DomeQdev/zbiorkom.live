@@ -169,12 +169,7 @@ export default ({
                 >
                     {t("privacyPolicy")}
                 </a>
-                <span
-                    style={{ fontSize: "0.75rem", cursor: "pointer" }}
-                    onClick={() => window.open("https://www.openstreetmap.org/copyright", "_blank")}
-                >
-                    &copy; OpenStreetMap contributors
-                </span>
+                <span style={{ fontSize: "0.75rem" }}>&copy; zbiorkom.live</span>
             </div>
         </SwipeableDrawer>
     );

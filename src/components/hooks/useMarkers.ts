@@ -87,13 +87,18 @@ export default ({ city, moveBadge }: Props) => {
     }, [isFiltering, mapState, routes, models, tempRoutes, tempModels]);
 
     const { data, initialData } = useEventQuery<
-        { positions: any[]; dots: string; bbox?: [number, number, number, number] },
-        { stops: Stop[]; suggestedCity?: string }
+        { positions: any[]; dots: string; bbox?: [number, number, number, number]; attributions?: number[] },
+        { stops: Stop[]; suggestedCity?: string; attributions?: number[] }
     >(city, endpoint || "", { enabled: !!endpoint, resetKey: city, theme: "light" });
 
     const dots = useMemo(
         () => (data?.dots && data.bbox ? decodeDots(data.dots, data.bbox) : undefined),
         [data],
+    );
+
+    const attributions = useMemo(
+        () => [...new Set([...(initialData?.attributions || []), ...(data?.attributions || [])])],
+        [data?.attributions, initialData?.attributions],
     );
 
     useEffect(() => {
@@ -109,5 +114,6 @@ export default ({ city, moveBadge }: Props) => {
         stops: initialData?.stops || [],
         geoJson: undefined,
         suggestedCity: initialData?.suggestedCity,
+        attributions,
     };
 };

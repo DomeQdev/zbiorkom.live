@@ -9,6 +9,7 @@ import useFilterStore from "@/hooks/useFilterStore";
 import { useShallow } from "zustand/react/shallow";
 import useMarkers from "@/hooks/useMarkers";
 import DotMarkers from "./DotMarkers";
+import MapAttribution from "./MapAttribution";
 import { EStop, EVehicle, Vehicle } from "typings";
 import cities from "cities";
 import { useTranslation } from "react-i18next";
@@ -21,7 +22,7 @@ export default ({ city }: { city: string }) => {
     const { t } = useTranslation("Menu");
     const navigate = useNavigate();
 
-    const { vehicles, dots, stops, useDots, suggestedCity } = useMarkers({
+    const { vehicles, dots, stops, useDots, suggestedCity, attributions } = useMarkers({
         city,
         moveBadge: () => {
             badgeRef.current?.animate(
@@ -114,6 +115,8 @@ export default ({ city }: { city: string }) => {
                     <StopMarker stop={stop} useStopCodeAsIcon={useStopCodeAsIcon} />
                 </Marker>
             ))}
+
+            <MapAttribution attributions={attributions} />
 
             <Badge
                 color="primary"
