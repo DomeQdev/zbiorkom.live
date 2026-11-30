@@ -4,6 +4,7 @@ module.exports = {
     swDest: "dist/service-worker.js",
     skipWaiting: true,
     clientsClaim: true,
+    cleanupOutdatedCaches: true,
     runtimeCaching: [
         {
             urlPattern: /\.(?:js|css)$/,

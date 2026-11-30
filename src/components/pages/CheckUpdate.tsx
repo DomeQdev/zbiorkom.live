@@ -4,32 +4,17 @@ import { Update } from "@mui/icons-material";
 import { useEffect, useState } from "react";
 
 export default () => {
-    const [loadingUpdate, setLoadingUpdate] = useState<boolean>(false);
+    const [loadingUpdate, setLoadingUpdate] = useState<boolean>(!!window.swUpdating);
     const { t } = useTranslation("Updates");
 
+    // The service worker itself is registered in index.html, this only shows its progress.
     useEffect(() => {
-        if (window.location.hostname === "localhost" || !("serviceWorker" in navigator)) return;
+        window.appBooted = true;
 
-        let refreshing = false;
-        let isUpdate = false;
+        const onUpdating = () => setLoadingUpdate(true);
+        window.addEventListener("sw-updating", onUpdating);
 
-        navigator.serviceWorker.addEventListener("controllerchange", () => {
-            if (!refreshing && isUpdate) {
-                refreshing = true;
-                window.location.reload();
-            }
-        });
-
-        navigator.serviceWorker.register("/service-worker.js").then((registration) => {
-            isUpdate = !!registration.active;
-
-            registration.onupdatefound = () => {
-                const installingWorker = registration.installing;
-                if (!installingWorker) return;
-
-                if (isUpdate) setLoadingUpdate(true);
-            };
-        });
+        return () => window.removeEventListener("sw-updating", onUpdating);
     }, []);
 
     return (

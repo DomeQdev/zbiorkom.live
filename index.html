@@ -32,6 +32,88 @@
     <body>
         <noscript><div data-nosnippet="true">Włącz JavaScript, aby uruchomić tą aplikację.</div></noscript>
         <div id="root"></div>
+
+        <script>
+            (function () {
+                if (!("serviceWorker" in navigator) || location.hostname === "localhost") return;
+
+                var refreshing = false;
+                var isUpdate = false;
+
+                navigator.serviceWorker.addEventListener("controllerchange", function () {
+                    if (!refreshing && isUpdate) {
+                        refreshing = true;
+                        location.reload();
+                    }
+                });
+
+                navigator.serviceWorker
+                    .register("/service-worker.js", { updateViaCache: "none" })
+                    .then(function (registration) {
+                        isUpdate = !!registration.active;
+
+                        registration.addEventListener("updatefound", function () {
+                            if (!isUpdate) return;
+                            window.swUpdating = true;
+                            window.dispatchEvent(new Event("sw-updating"));
+                        });
+                    });
+
+                // If the app crashes before its first render, the cached build is most
+                // likely broken: drop the service worker and its caches, then reload once.
+                function recover() {
+                    if (window.appBooted || !navigator.onLine) return;
+
+                    var key = "swRecoveredAt";
+                    try {
+                        if (Date.now() - (Number(sessionStorage.getItem(key)) || 0) < 60000) return;
+                        sessionStorage.setItem(key, String(Date.now()));
+                    } catch (e) {
+                        return;
+                    }
+
+                    Promise.all([
+                        navigator.serviceWorker.getRegistrations().then(function (registrations) {
+                            return Promise.all(
+                                registrations.map(function (r) {
+                                    return r.unregister();
+                                }),
+                            );
+                        }),
+                        "caches" in window
+                            ? caches.keys().then(function (keys) {
+                                  return Promise.all(
+                                      keys.map(function (k) {
+                                          return caches.delete(k);
+                                      }),
+                                  );
+                              })
+                            : null,
+                    ])
+                        .catch(function () {})
+                        .then(function () {
+                            location.reload();
+                        });
+                }
+
+                window.addEventListener(
+                    "error",
+                    function (event) {
+                        var target = event.target;
+                        var isOwnScript =
+                            event instanceof ErrorEvent
+                                ? (event.filename || "").indexOf(location.origin) === 0
+                                : target &&
+                                  target.tagName === "SCRIPT" &&
+                                  (target.src || "").indexOf(location.origin) === 0;
+
+                        if (isOwnScript) recover();
+                    },
+                    true,
+                );
+            })();
+        </script>
+
         <script type="module" src="/src/index.tsx"></script>
 
         <script>

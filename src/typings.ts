@@ -583,6 +583,10 @@ declare global {
     interface Window {
         historyLength: number;
         skipPadding: boolean;
+        /** Set once the app has rendered; until then index.html treats our script errors as a broken build. */
+        appBooted?: boolean;
+        /** Set by index.html when a new service worker is being installed. */
+        swUpdating?: boolean;
     }
 
     interface Gay {

@@ -22,7 +22,7 @@ export default defineConfig({
             output: {
                 manualChunks: (id) => {
                     if (id.includes("icons-material")) return "icons";
-                    if (id.includes("use")) return "hooks";
+                    if (/[\\/]src[\\/]components[\\/]hooks[\\/]/.test(id)) return "hooks";
                 },
             },
         },
