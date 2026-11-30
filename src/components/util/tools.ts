@@ -178,3 +178,35 @@ const POLISH_FOLD: Record<string, string> = {
 
 export const normalizeSearch = (value: string) =>
     value.toLowerCase().replace(/[ąćęłńóśźż]/g, (char) => POLISH_FOLD[char] ?? char);
+
+// base64 of little-endian groups, one per colour: rgb u32, count u32, count × (x u16, y u16 across bbox)
+export const decodeDots = (
+    packed: string,
+    bbox: [number, number, number, number],
+): GeoJSON.FeatureCollection<GeoJSON.MultiPoint> => {
+    const bytes = atob(packed);
+    const u16 = (offset: number) => bytes.charCodeAt(offset) | (bytes.charCodeAt(offset + 1) << 8);
+    const [west, south, east, north] = bbox;
+    const lonStep = (east - west) / 0xffff;
+    const latStep = (north - south) / 0xffff;
+    const features: GeoJSON.Feature<GeoJSON.MultiPoint>[] = [];
+
+    for (let offset = 0; offset < bytes.length; ) {
+        const color = u16(offset) | (u16(offset + 2) << 16);
+        const count = u16(offset + 4) | (u16(offset + 6) << 16);
+        offset += 8;
+
+        const coordinates: GeoJSON.Position[] = [];
+        for (let i = 0; i < count; i++, offset += 4) {
+            coordinates.push([west + u16(offset) * lonStep, south + u16(offset + 2) * latStep]);
+        }
+
+        features.push({
+            type: "Feature",
+            geometry: { type: "MultiPoint", coordinates },
+            properties: { color: `#${color.toString(16).padStart(6, "0")}` },
+        });
+    }
+
+    return { type: "FeatureCollection", features };
+};

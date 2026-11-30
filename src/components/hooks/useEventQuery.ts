@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import ThemedEventSource from "@/util/ThemedEventSource";
 
 type QueryLoadingState = {
     loading?: boolean;
@@ -9,6 +10,7 @@ type EventQueryOptions = {
     enabled?: boolean;
     resetDataOnKeyChange?: boolean;
     resetKey?: any;
+    theme?: string; // sent as X-Theme
 };
 
 type EventQueryResult<T, I> = {
@@ -20,7 +22,7 @@ type EventQueryResult<T, I> = {
 export function useEventQuery<T = any, I = T>(
     city: string | undefined,
     endpoint: string,
-    { enabled = true, resetDataOnKeyChange = false, resetKey }: EventQueryOptions = {},
+    { enabled = true, resetDataOnKeyChange = false, resetKey, theme }: EventQueryOptions = {},
 ): EventQueryResult<T, I> {
     const [data, setData] = useState<T>();
     const [initialData, setInitialData] = useState<I>();
@@ -36,7 +38,7 @@ export function useEventQuery<T = any, I = T>(
 
     // Use ref instead of state to prevent recreational loop of the connect function
     const retryCount = useRef(0);
-    const esRef = useRef<EventSource | null>(null);
+    const esRef = useRef<EventSource | ThemedEventSource | null>(null);
 
     const connect = useCallback(() => {
         if (!enabled || !city || document.hidden) {
@@ -56,7 +58,7 @@ export function useEventQuery<T = any, I = T>(
         setError(undefined);
 
         const url = `${Gay.base}/api6/${city}/${endpoint}`;
-        const es = new EventSource(url);
+        const es = theme ? new ThemedEventSource(url, theme) : new EventSource(url);
         esRef.current = es;
 
         let terminalError = false;
@@ -129,7 +131,7 @@ export function useEventQuery<T = any, I = T>(
                 }, 2000);
             }
         });
-    }, [city, endpoint, enabled]);
+    }, [city, endpoint, enabled, theme]);
 
     useEffect(() => {
         connect();

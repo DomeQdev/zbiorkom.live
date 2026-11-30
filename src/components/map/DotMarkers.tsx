@@ -1,25 +1,6 @@
 import { Layer, LayerProps, Source } from "@vis.gl/react-maplibre";
-import { useMemo } from "react";
-import { DotVehicle, EDotVehicle } from "typings";
 
-export default ({ vehicles }: { vehicles: DotVehicle[] }) => {
-    const geojsonData: GeoJSON.GeoJSON = useMemo(
-        () => ({
-            type: "FeatureCollection",
-            features: vehicles.map((vehicle) => ({
-                type: "Feature",
-                geometry: {
-                    type: "Point",
-                    coordinates: vehicle[EDotVehicle.location],
-                },
-                properties: {
-                    color: vehicle[EDotVehicle.routeColor],
-                },
-            })),
-        }),
-        [vehicles],
-    );
-
+export default ({ dots }: { dots: GeoJSON.FeatureCollection<GeoJSON.MultiPoint> }) => {
     const layerStyle: LayerProps = {
         id: "dots",
         type: "circle",
@@ -30,7 +11,7 @@ export default ({ vehicles }: { vehicles: DotVehicle[] }) => {
     };
 
     return (
-        <Source type="geojson" data={geojsonData}>
+        <Source type="geojson" data={dots}>
             <Layer {...layerStyle} />
         </Source>
     );

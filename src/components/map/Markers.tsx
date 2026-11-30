@@ -9,7 +9,7 @@ import useFilterStore from "@/hooks/useFilterStore";
 import { useShallow } from "zustand/react/shallow";
 import useMarkers from "@/hooks/useMarkers";
 import DotMarkers from "./DotMarkers";
-import { DotVehicle, EStop, EVehicle, Vehicle } from "typings";
+import { EStop, EVehicle, Vehicle } from "typings";
 import cities from "cities";
 import { useTranslation } from "react-i18next";
 import { buildCitySuffix } from "@/util/tools";
@@ -61,7 +61,7 @@ export default ({ city }: { city: string }) => {
 
     return (
         <>
-            {useDots && <DotMarkers vehicles={dots as DotVehicle[]} />}
+            {useDots && <DotMarkers dots={dots!} />}
 
             {!useDots &&
                 vehicles.map((vehicle) => (

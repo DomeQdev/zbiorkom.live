@@ -63,7 +63,7 @@ export default () => {
             <Helm variable="city" />
 
             {data?.useDots ? (
-                <DotMarkers vehicles={data.dots} />
+                <DotMarkers dots={data.dots!} />
             ) : (
                 data?.positions.map((vehicle) => (
                     <VehicleMarker
