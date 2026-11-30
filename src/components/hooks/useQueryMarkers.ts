@@ -38,9 +38,9 @@ export default ({ city, options, disabled }: Props) => {
             params.set("filterDirection", options.filterDirection.toString());
         }
         if (options.graph) params.set("graph", "1");
+        params.set("theme", "light");
 
-        const query = params.toString();
-        return `mapFeatures/0/0,0,0,0/stream${query ? `?${query}` : ""}`;
+        return `mapFeatures/0/0,0,0,0/stream?${params}`;
     }, [options.filterRoutes, options.filterModels, options.filterDirection, options.graph]);
 
     const { data: stream, loadingState } = useEventQuery<{
@@ -48,7 +48,7 @@ export default ({ city, options, disabled }: Props) => {
         dots: string;
         bbox?: [number, number, number, number];
         placements?: VehiclePlacement[];
-    }>(city, endpoint, { enabled: !disabled, resetKey: endpoint, theme: "light" });
+    }>(city, endpoint, { enabled: !disabled, resetKey: endpoint });
 
     const data = useMemo<MarkersData | undefined>(() => {
         if (!stream) return undefined;

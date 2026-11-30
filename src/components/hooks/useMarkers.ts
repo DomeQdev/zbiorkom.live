@@ -75,21 +75,20 @@ export default ({ city, moveBadge }: Props) => {
 
         if (filterRoutes) params.set("filterRoutes", filterRoutes);
         if (filterModels) params.set("filterModels", filterModels);
-
-        const query = params.toString();
+        params.set("theme", "light");
 
         if (isFiltering) {
-            return `mapFeatures/0/0,0,0,0/stream${query ? `?${query}` : ""}`;
+            return `mapFeatures/0/0,0,0,0/stream?${params}`;
         }
 
         if (!mapState) return null;
-        return `mapFeatures/${mapState.zoom}/${mapState.bounds}/stream${query ? `?${query}` : ""}`;
+        return `mapFeatures/${mapState.zoom}/${mapState.bounds}/stream?${params}`;
     }, [isFiltering, mapState, routes, models, tempRoutes, tempModels]);
 
     const { data, initialData } = useEventQuery<
         { positions: any[]; dots: string; bbox?: [number, number, number, number]; attributions?: number[] },
         { stops: Stop[]; suggestedCity?: string; attributions?: number[] }
-    >(city, endpoint || "", { enabled: !!endpoint, resetKey: city, theme: "light" });
+    >(city, endpoint || "", { enabled: !!endpoint, resetKey: city });
 
     const dots = useMemo(
         () => (data?.dots && data.bbox ? decodeDots(data.dots, data.bbox) : undefined),

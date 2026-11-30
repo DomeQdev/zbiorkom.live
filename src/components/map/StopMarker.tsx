@@ -1,6 +1,14 @@
 import Icon, { defaultColors } from "@/ui/Icon";
-import { SvgIcon } from "@mui/material";
-import { EStop, Stop } from "typings";
+import { EStop, Stop, VehicleType } from "typings";
+
+const stationTypes = [
+    VehicleType.Ferry,
+    VehicleType.Train,
+    VehicleType.Subway,
+    VehicleType.AerialLift,
+    VehicleType.Funicular,
+    VehicleType.Monorail,
+];
 
 type Props = {
     stop: Stop;
@@ -11,21 +19,18 @@ type Props = {
 export default ({ stop, disablePadding, useStopCodeAsIcon }: Props) => {
     const color = defaultColors[stop[EStop.types][0]];
 
-    if ([1, 2].some((type) => stop[EStop.types].includes(type as any))) {
+    if (stop[EStop.types].some((type) => stationTypes.includes(type))) {
         return (
-            <SvgIcon
-                sx={{
-                    color: "hsla(0, 0%, 100%, 0.8)",
-                    backgroundColor: color,
-                    cursor: "pointer",
-                    borderRadius: 0.5,
-                    padding: 0.3,
-                    width: 26,
-                    height: 26,
-                }}
-            >
-                <Icon type={stop[EStop.types][0]} />
-            </SvgIcon>
+            <svg width="40" height="40" viewBox="0 0 40 40" style={{ cursor: "pointer" }}>
+                <path
+                    d="M24.251 5.313c6.602-2.867 13.303 3.833 10.436 10.436l-.474 1.092a7.93 7.93 0 0 0 0 6.32l.474 1.092c2.867 6.602-3.833 13.303-10.436 10.436l-1.092-.474a7.93 7.93 0 0 0-6.32 0l-1.092.474C9.145 37.556 2.444 30.856 5.311 24.253l.474-1.092a7.93 7.93 0 0 0 0-6.32l-.474-1.092C2.444 9.147 9.144 2.446 15.747 5.313l1.092.474a7.93 7.93 0 0 0 6.32 0z"
+                    fill={color}
+                />
+
+                <g fill="hsla(0, 0%, 100%, 0.8)" transform="translate(8, 8)">
+                    <Icon type={stop[EStop.types][0]} />
+                </g>
+            </svg>
         );
     }
 
