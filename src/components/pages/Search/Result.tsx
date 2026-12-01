@@ -1,9 +1,9 @@
-import { EStop, SearchItem } from "typings";
+import { EStop, EStopGroup, SearchItem } from "typings";
 import RouteResult from "./RouteResult";
 import StopResult from "./StopResult";
 import VehicleResult from "./VehicleResult";
 import StationResult from "./StationResult";
-import RelationResult from "./RelationResult";
+import TripResult from "./TripResult";
 
 type Props = {
     item: SearchItem;
@@ -26,22 +26,22 @@ const Result = ({ item, expandedStop, setExpandedStop }: Props) => {
             return (
                 <RouteResult route={item.route} borderTop={item.borderTop} borderBottom={item.borderBottom} />
             );
+        case !!item.stop && item.stop[EStopGroup.stops].every((stop) => stop[EStop.city] === "pkp"):
+            return (
+                <StationResult
+                    station={item.stop[EStopGroup.stops][0]}
+                    borderTop={item.borderTop}
+                    borderBottom={item.borderBottom}
+                />
+            );
         case !!item.stop:
             return (
                 <StopResult
                     stop={item.stop}
                     borderTop={item.borderTop}
                     borderBottom={item.borderBottom}
-                    isExpanded={expandedStop === item.stop[EStop.id]}
+                    isExpanded={expandedStop === item.stop[EStopGroup.stops][0][EStop.id]}
                     setExpandedStop={setExpandedStop}
-                />
-            );
-        case !!item.station:
-            return (
-                <StationResult
-                    station={item.station}
-                    borderTop={item.borderTop}
-                    borderBottom={item.borderBottom}
                 />
             );
         case !!item.vehicle:
@@ -52,13 +52,9 @@ const Result = ({ item, expandedStop, setExpandedStop }: Props) => {
                     borderBottom={item.borderBottom}
                 />
             );
-        case !!item.relation:
+        case !!item.trip:
             return (
-                <RelationResult
-                    relation={item.relation}
-                    borderTop={item.borderTop}
-                    borderBottom={item.borderBottom}
-                />
+                <TripResult trip={item.trip} borderTop={item.borderTop} borderBottom={item.borderBottom} />
             );
         default:
             return null;

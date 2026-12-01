@@ -1,10 +1,10 @@
 import { ListItemButton, ListItemText } from "@mui/material";
-import { EStop, SearchItem } from "typings";
+import { EStop, Stop } from "typings";
 import { Link, useParams } from "react-router-dom";
 import { buildCitySuffix } from "@/util/tools";
 
 type Props = {
-    station: NonNullable<SearchItem["station"]>;
+    station: Stop;
     borderTop?: boolean;
     borderBottom?: boolean;
 };

@@ -1,25 +1,24 @@
 import VehicleHeadsign from "@/sheet/Trip/TripHeadsign";
 import { ListItemButton, ListItemText } from "@mui/material";
-import { ERoute, ESearchRelation, SearchItem } from "typings";
+import { ETrip, Trip } from "typings";
 import { Link, useParams } from "react-router-dom";
 import { buildCitySuffix, getTime } from "@/util/tools";
 
 type Props = {
-    relation: NonNullable<SearchItem["relation"]>;
+    trip: Trip;
     borderTop?: boolean;
     borderBottom?: boolean;
 };
 
-export default ({ relation, borderTop, borderBottom }: Props) => {
+export default ({ trip, borderTop, borderBottom }: Props) => {
     const { city: routeCity } = useParams();
-    const route = relation[ESearchRelation.route];
+    const start = trip[ETrip.firstStop]![1];
 
     return (
         <ListItemButton
             component={Link}
             to={
-                `../trip/${encodeURIComponent(relation[ESearchRelation.id])}` +
-                buildCitySuffix(route[ERoute.city], routeCity)
+                `../trip/${encodeURIComponent(trip[ETrip.id])}` + buildCitySuffix(trip[ETrip.city], routeCity)
             }
             state={-2}
             sx={{
@@ -38,17 +37,15 @@ export default ({ relation, borderTop, borderBottom }: Props) => {
             <ListItemText
                 primary={
                     <VehicleHeadsign
-                        route={route}
-                        shortName={relation[ESearchRelation.shortName]}
-                        headsign={relation[ESearchRelation.headsign]}
+                        route={trip[ETrip.route]}
+                        shortName={trip[ETrip.shortName]}
+                        headsign={trip[ETrip.headsign]}
                         fontSize="0.92em"
                     />
                 }
                 secondary={[
-                    new Date(relation[ESearchRelation.start]).toLocaleDateString(),
-                    [getTime(relation[ESearchRelation.start]), getTime(relation[ESearchRelation.end])].join(
-                        " - ",
-                    ),
+                    new Date(start).toLocaleDateString(),
+                    [getTime(start), getTime(trip[ETrip.lastStop]![1])].join(" - "),
                 ].join(", ")}
                 secondaryTypographyProps={{
                     display: "flex",

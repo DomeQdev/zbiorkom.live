@@ -1,13 +1,12 @@
 import { Box, ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
-import { ERoute, EStop, SearchItem } from "typings";
+import { EStop, EStopGroup, StopGroup } from "typings";
 import { Link, useParams } from "react-router-dom";
 import { KeyboardArrowDown } from "@mui/icons-material";
 import StopMarker from "@/map/StopMarker";
-import { useTranslation } from "react-i18next";
 import { buildCitySuffix } from "@/util/tools";
 
 type Props = {
-    stop: NonNullable<SearchItem["stop"]>;
+    stop: StopGroup;
     borderTop?: boolean;
     borderBottom?: boolean;
     isExpanded: boolean;
@@ -15,15 +14,14 @@ type Props = {
 };
 
 export default ({ stop, borderTop, borderBottom, isExpanded, setExpandedStop }: Props) => {
-    const { t } = useTranslation("Vehicle");
     const { city: routeCity } = useParams();
 
-    const stops = stop[3];
+    const stops = stop[EStopGroup.stops];
 
     return (
         <>
             <ListItemButton
-                onClick={() => setExpandedStop(isExpanded ? undefined : stop[EStop.id])}
+                onClick={() => setExpandedStop(isExpanded ? undefined : stops[0][EStop.id])}
                 sx={{
                     mx: 1,
                     borderRadius: 0.4,
@@ -38,7 +36,7 @@ export default ({ stop, borderTop, borderBottom, isExpanded, setExpandedStop }: 
                     },
                 }}
             >
-                <ListItemText primary={stop[EStop.name]} />
+                <ListItemText primary={stop[EStopGroup.name]} />
                 <KeyboardArrowDown
                     sx={{
                         transform: isExpanded ? "rotate(180deg)" : undefined,
@@ -85,23 +83,6 @@ export default ({ stop, borderTop, borderBottom, isExpanded, setExpandedStop }: 
                             </ListItemIcon>
                             <ListItemText
                                 primary={`${expandedStop[EStop.name]} ${expandedStop[EStop.code] || ""}`}
-                                secondary={
-                                    expandedStop[EStop.direction] || expandedStop[EStop.routes]?.length
-                                        ? (expandedStop[EStop.direction]
-                                              ? `» ${expandedStop[EStop.direction]}, `
-                                              : "") +
-                                          expandedStop[EStop.routes]
-                                              .map((route) => route[ERoute.name])
-                                              .join(", ")
-                                        : t("terminus")
-                                }
-                                secondaryTypographyProps={{
-                                    sx: {
-                                        whiteSpace: "nowrap",
-                                        overflow: "hidden",
-                                        textOverflow: "ellipsis",
-                                    },
-                                }}
                             />
                         </ListItemButton>
                     );

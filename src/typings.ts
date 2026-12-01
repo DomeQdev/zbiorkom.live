@@ -358,69 +358,42 @@ export enum EVehicleInfo {
     imageHash = 4,
 }
 
-export type VehicleSearchTuple = [
-    id: string,
-    route: Route,
-    brigade: string,
-    headsign: string | undefined,
-    model: string | undefined,
-];
+export type VehicleSearchTuple = [position: Vehicle, headsign: string, model: string];
 
-export type StopSearchTuple = [id: string, city: string, name: string, group: Stop[]];
+export enum ESearchVehicle {
+    position = 0,
+    headsign = 1,
+    model = 2,
+}
 
-export type RelationSearchTuple = [
-    id: string,
-    route: Route,
-    shortName: string,
-    start: number,
-    end: number,
-    headsign: string,
-];
+export type StopGroup = [name: string, location: Location, stops: Stop[]];
+
+export enum EStopGroup {
+    name = 0,
+    location = 1,
+    stops = 2,
+}
+
+export type TripSearchMatch = { trip: Trip; days: [date: number, tripId: string][] };
+
+export type SearchSection =
+    | { kind: "stops"; results: StopGroup[] }
+    | { kind: "routes"; results: Route[] }
+    | { kind: "vehicles"; results: VehicleSearchTuple[] }
+    | { kind: "trips"; results: TripSearchMatch[]; truncated: boolean };
+
+export type SearchResponse = SearchSection[];
 
 export type SearchItem = {
     vehicle?: VehicleSearchTuple;
-    stop?: StopSearchTuple;
-    station?: StopSearchTuple;
+    stop?: StopGroup;
     route?: Route;
-    relation?: RelationSearchTuple;
+    trip?: Trip;
     borderTop?: boolean;
     borderBottom?: boolean;
 };
 
-export type SearchGroupName = "vehicles" | "stops" | "stations" | "routes" | "relations";
-
-export type SearchResponse = {
-    results: SearchItem[];
-    groups: number[];
-    groupNames: SearchGroupName[];
-};
-
-export type SearchRawResponse = {
-    positions: VehicleSearchTuple[];
-    stops: StopSearchTuple[];
-    stations: StopSearchTuple[];
-    routes: Route[];
-    relations: RelationSearchTuple[];
-};
-
 export type SearchErrorResponse = { error: "MISSING_QUERY" | "CITY_NOT_FOUND" };
-
-export enum ESearchVehicle {
-    id = 0,
-    route = 1,
-    brigade = 2,
-    headsign = 3,
-    model = 4,
-}
-
-export enum ESearchRelation {
-    id = 0,
-    route = 1,
-    shortName = 2,
-    start = 3,
-    end = 4,
-    headsign = 5,
-}
 
 export type Alert = [
     title: string,

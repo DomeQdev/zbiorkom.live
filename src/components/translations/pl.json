@@ -93,7 +93,6 @@
         "stops": "Przystanki",
         "vehicles": "Pojazdy",
         "routes": "Linie",
-        "stations": "Stacje",
         "howToUse": "Jak używać wyszukiwarki?",
         "howToVehicles": "Wyszukiwanie pojazdów",
         "vehiclesDescription": "Wyszukaj używając numeru taborowego (np. 5869), linii (np. 105) lub brygady (np. 105/1)",
@@ -103,7 +102,7 @@
         "routesDescription": "Wyszukaj używając numeru linii, np. 105.",
         "howToHistory": "Historia wyszukiwania",
         "historyDescription": "Zapisujemy ostatnie wyszukiwania, abyś mógł szybko do nich wrócić.",
-        "relations": "Relacje",
+        "trips": "Kursy",
         "howToRelations": "Wyszukiwanie relacji pociągów",
         "relationsDescription": "Wyszukaj używając numeru relacji, np. 99267."
     },

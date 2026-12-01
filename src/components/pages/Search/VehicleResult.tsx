@@ -1,6 +1,6 @@
 import VehicleHeadsign from "@/sheet/Trip/TripHeadsign";
 import { ListItemButton, ListItemText } from "@mui/material";
-import { ESearchVehicle, SearchItem } from "typings";
+import { ESearchVehicle, EVehicle, SearchItem } from "typings";
 import { Link } from "react-router-dom";
 import { parseVehicleId } from "@/util/tools";
 
@@ -11,7 +11,8 @@ type Props = {
 };
 
 export default ({ vehicle, borderTop, borderBottom }: Props) => {
-    const { vehicleNumber } = parseVehicleId(vehicle[ESearchVehicle.id]);
+    const position = vehicle[ESearchVehicle.position];
+    const { vehicleNumber } = parseVehicleId(position[EVehicle.id]);
     const showVehicleNumber = !vehicleNumber.startsWith("_");
     const model = vehicle[ESearchVehicle.model];
     const secondary = [showVehicleNumber ? `#${vehicleNumber}` : null, model || null]
@@ -21,7 +22,7 @@ export default ({ vehicle, borderTop, borderBottom }: Props) => {
     return (
         <ListItemButton
             component={Link}
-            to={`../vehicle/${encodeURIComponent(vehicle[ESearchVehicle.id])}`}
+            to={`../vehicle/${encodeURIComponent(position[EVehicle.id])}`}
             state={-2}
             sx={{
                 mx: 1,
@@ -39,9 +40,9 @@ export default ({ vehicle, borderTop, borderBottom }: Props) => {
             <ListItemText
                 primary={
                     <VehicleHeadsign
-                        route={vehicle[ESearchVehicle.route]}
+                        route={position[EVehicle.route]}
                         headsign={vehicle[ESearchVehicle.headsign]}
-                        brigade={vehicle[ESearchVehicle.brigade]}
+                        brigade={position[EVehicle.brigade]}
                         fontSize="0.92em"
                     />
                 }

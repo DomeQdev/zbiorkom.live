@@ -20,7 +20,7 @@ export const useQuerySearch = ({ city, search }: { city: string; search?: string
 
             const data = await getFromAPI<SearchResponse | SearchErrorResponse>(
                 city,
-                "search",
+                "search/sections",
                 { query: search },
                 signal,
             );

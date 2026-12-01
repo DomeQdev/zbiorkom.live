@@ -20,6 +20,7 @@ import useGoBack from "@/hooks/useGoBack";
 import SearchInfo from "./SearchInfo";
 import useSearchState from "@/hooks/useSearchState";
 import { useQuerySearch } from "@/hooks/useQuerySearch";
+import { SearchItem, SearchSection } from "typings";
 
 const VirtuosoComponents = {
     TopItemList: (props: any) => (
@@ -44,6 +45,29 @@ export default () => {
     const goBack = useGoBack();
 
     const { data, isLoading, error } = useQuerySearch({ city: city!, search });
+
+    const { results, groups, groupNames } = useMemo(() => {
+        const results: SearchItem[] = [];
+        const groups: number[] = [];
+        const groupNames: SearchSection["kind"][] = [];
+
+        for (const section of data ?? []) {
+            let items: SearchItem[] = [];
+            if (section.kind === "stops") items = section.results.map((stop) => ({ stop }));
+            if (section.kind === "routes") items = section.results.map((route) => ({ route }));
+            if (section.kind === "vehicles") items = section.results.map((vehicle) => ({ vehicle }));
+            if (section.kind === "trips") items = section.results.map(({ trip }) => ({ trip }));
+            if (!items.length) continue;
+
+            items[0].borderTop = true;
+            items[items.length - 1].borderBottom = true;
+            results.push(...items);
+            groups.push(items.length);
+            groupNames.push(section.kind);
+        }
+
+        return { results, groups, groupNames };
+    }, [data]);
 
     return (
         <Dialog
@@ -126,13 +150,13 @@ export default () => {
                         color="error"
                     />
                 )}
-                {!!search.length && !error && !isLoading && data && !data.results?.length && (
+                {!!search.length && !error && !isLoading && data && !results.length && (
                     <Alert Icon={SearchOff} title={t("noResults", { ns: "Executions" })} color="error" />
                 )}
-                {!!search.length && !!data?.results?.length && (
+                {!!search.length && !!results.length && (
                     <GroupedVirtuoso
                         style={{ height: "100%" }}
-                        groupCounts={data.groups}
+                        groupCounts={groups}
                         groupContent={(index) => (
                             <ListSubheader
                                 sx={{
@@ -141,13 +165,13 @@ export default () => {
                                 }}
                                 disableSticky
                             >
-                                {t(data.groupNames[index])}
+                                {t(groupNames[index])}
                             </ListSubheader>
                         )}
                         itemContent={(index) => (
                             <Result
-                                item={data.results[index]}
-                                lastItem={index === data.results.length - 1}
+                                item={results[index]}
+                                lastItem={index === results.length - 1}
                                 expandedStop={expandedStop}
                                 setExpandedStop={setExpandedStop}
                             />
