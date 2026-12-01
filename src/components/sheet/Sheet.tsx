@@ -1,4 +1,5 @@
 import { BottomSheet, BottomSheetRef } from "react-spring-bottom-sheet-updated";
+import { clearAllBodyScrollLocks } from "body-scroll-lock";
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { SheetContentTypes } from "typings";
 import useGoBack from "@/hooks/useGoBack";
@@ -46,6 +47,10 @@ export default () => {
     useEffect(() => {
         sheetRef.current?.snapTo(0);
     }, [type]);
+
+    // the sheet locks body scroll while open and never unlocks it when unmounted open,
+    // so leaving the map from a sheet (e.g. back to /swiateczne-pojazdy) froze the page
+    useEffect(() => clearAllBodyScrollLocks, []);
 
     return (
         <BottomSheet
