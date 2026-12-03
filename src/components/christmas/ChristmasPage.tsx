@@ -33,6 +33,9 @@ const ChristmasPage = () => {
     const sharePhoto = page?.vehicles.find((vehicle) => vehicle.photos.length)?.photos[0];
 
     useEffect(() => {
+        // a dialog opened while the map's sheet was still closing remembers the sheet's scroll lock
+        // and puts it back when it unmounts, which left this page unscrollable
+        document.body.style.overflow = "";
         document.body.classList.add("xmas-body");
         return () => document.body.classList.remove("xmas-body");
     }, []);
