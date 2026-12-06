@@ -46,6 +46,11 @@ export default () => {
 
     useEffect(() => {
         sheetRef.current?.snapTo(0);
+
+        if (type && !blocking) {
+            const overlay = document.querySelector<HTMLElement>("[data-rsbs-overlay]");
+            overlay?.focus({ preventScroll: true });
+        }
     }, [type]);
 
     // the sheet locks body scroll while open and never unlocks it when unmounted open,
