@@ -105,6 +105,7 @@ export type Stop = [
     direction: string,
     routes: Route[],
     exits?: StopExit[],
+    station?: true, // present only on a station: a stop of platforms or stands, shown as one
 ];
 
 export enum EStop {
@@ -118,6 +119,7 @@ export enum EStop {
     direction = 7,
     routes = 8,
     exits = 9,
+    station = 10,
 }
 
 export type Attribution = [publisher: string, url: string, license: string];

@@ -1,14 +1,5 @@
 import Icon, { defaultColors } from "@/ui/Icon";
-import { EStop, Stop, VehicleType } from "typings";
-
-const stationTypes = [
-    VehicleType.Ferry,
-    VehicleType.Train,
-    VehicleType.Subway,
-    VehicleType.AerialLift,
-    VehicleType.Funicular,
-    VehicleType.Monorail,
-];
+import { EStop, Stop } from "typings";
 
 type Props = {
     stop: Stop;
@@ -19,7 +10,7 @@ type Props = {
 export default ({ stop, disablePadding, useStopCodeAsIcon }: Props) => {
     const color = defaultColors[stop[EStop.types][0]];
 
-    if (stop[EStop.types].some((type) => stationTypes.includes(type))) {
+    if (stop[EStop.station]) {
         return (
             <svg width="40" height="40" viewBox="0 0 40 40" style={{ cursor: "pointer" }}>
                 <path
