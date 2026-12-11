@@ -1,85 +1,48 @@
-import { generateDarkScheme, generateLightScheme, ColorRole } from "material-color-lite";
+import { generateDarkScheme, ColorRole } from "material-color-lite";
 import { createTheme, ThemeProvider } from "@mui/material";
 import CheckUpdate from "./components/pages/CheckUpdate";
 import Router from "./components/util/Router";
 import useBackendStore from "@/hooks/useBackendStore";
-import useThemeStore, { useIsDark } from "@/hooks/useThemeStore";
+import useThemeStore from "@/hooks/useThemeStore";
 import { useMemo } from "react";
-
-const roles = [
-    ColorRole.Primary,
-    ColorRole.OnPrimary,
-    ColorRole.PrimaryContainer,
-    ColorRole.OnPrimaryContainer,
-    ColorRole.Secondary,
-    ColorRole.OnSecondary,
-    ColorRole.SecondaryContainer,
-    ColorRole.OnSecondaryContainer,
-    ColorRole.Error,
-    ColorRole.OnError,
-    ColorRole.ErrorContainer,
-    ColorRole.OnErrorContainer,
-    ColorRole.Background,
-    ColorRole.OnBackground,
-    ColorRole.OnSurface,
-    ColorRole.InverseOnSurface,
-] as const;
 
 export default () => {
     const color = useThemeStore((state) => state.color);
-    const isDark = useIsDark();
     const version = useBackendStore((state) => state.version);
     const md3Theme = useMemo(
-        () => (isDark ? generateDarkScheme : generateLightScheme)(color, roles),
-        [color, isDark],
+        () =>
+            generateDarkScheme(color, [
+                ColorRole.Primary,
+                ColorRole.OnPrimary,
+                ColorRole.PrimaryContainer,
+                ColorRole.OnPrimaryContainer,
+                ColorRole.Secondary,
+                ColorRole.OnSecondary,
+                ColorRole.Error,
+                ColorRole.OnError,
+                ColorRole.Background,
+                ColorRole.OnBackground,
+                ColorRole.OnSurface,
+                ColorRole.InverseOnSurface,
+            ]),
+        [color],
     );
-
-    // the dark scheme paints its "tonal" surfaces with the on-* roles, the light one with the containers
-    const tone = isDark
-        ? {
-              primary: md3Theme.onPrimary,
-              onPrimary: md3Theme.primary,
-              secondary: md3Theme.onSecondary,
-              onSecondary: md3Theme.secondary,
-              error: md3Theme.onError,
-              onError: md3Theme.error,
-              chip: md3Theme.onPrimary,
-              chipText: md3Theme.primary,
-              strong: md3Theme.primary,
-              disabledText: md3Theme.onPrimary,
-              hover: "hsla(0, 0%, 100%, 0.1)",
-              disabled: "hsla(0, 0%, 100%, 0.3)",
-          }
-        : {
-              primary: md3Theme.primaryContainer,
-              onPrimary: md3Theme.onPrimaryContainer,
-              secondary: md3Theme.secondaryContainer,
-              onSecondary: md3Theme.onSecondaryContainer,
-              error: md3Theme.errorContainer,
-              onError: md3Theme.onErrorContainer,
-              chip: md3Theme.primaryContainer,
-              chipText: md3Theme.onPrimaryContainer,
-              strong: md3Theme.primary,
-              disabledText: md3Theme.onPrimaryContainer,
-              hover: "hsla(0, 0%, 0%, 0.08)",
-              disabled: "hsla(0, 0%, 0%, 0.3)",
-          };
 
     const theme = createTheme({
         cssVariables: true,
         palette: {
-            mode: isDark ? "dark" : "light",
+            mode: "dark",
             primary: {
-                main: tone.primary,
-                contrastText: tone.onPrimary,
+                main: md3Theme.onPrimary,
+                contrastText: md3Theme.primary,
             },
             secondary: {
-                main: tone.secondary,
-                contrastText: tone.onSecondary,
+                main: md3Theme.onSecondary,
+                contrastText: md3Theme.secondary,
             },
             error: {
-                main: tone.error,
-                contrastText: tone.onError,
+                main: md3Theme.onError,
+                contrastText: md3Theme.error,
             },
             background: {
                 default: md3Theme.background,
@@ -90,9 +53,9 @@ export default () => {
             },
             action: {
                 active: md3Theme.onBackground,
-                hover: tone.hover,
+                hover: "hsla(0, 0%, 100%, 0.1)",
                 selected: md3Theme.onPrimaryContainer,
-                disabled: tone.disabled,
+                disabled: "hsla(0, 0%, 100%, 0.3)",
                 disabledBackground: md3Theme.primary,
             },
         },
@@ -106,7 +69,7 @@ export default () => {
                         borderRadius: 12,
                         textTransform: "none",
                         "&.Mui-disabled": {
-                            color: tone.disabledText,
+                            color: md3Theme.onPrimary,
                         },
                     },
                 },
@@ -163,9 +126,9 @@ export default () => {
                         },
                     },
                     outlined: {
-                        backgroundColor: tone.strong,
+                        backgroundColor: md3Theme.primary,
                         "&:hover": {
-                            backgroundColor: tone.strong,
+                            backgroundColor: md3Theme.primary,
                         },
                     },
                 },
@@ -191,14 +154,14 @@ export default () => {
             MuiChip: {
                 styleOverrides: {
                     root: {
-                        backgroundColor: tone.chip,
-                        color: tone.chipText,
+                        backgroundColor: md3Theme.onPrimary,
+                        color: md3Theme.primary,
                         fontWeight: "bold",
                         "& .MuiSvgIcon-root": {
-                            color: tone.chipText,
+                            color: md3Theme.primary,
                         },
                         "&:hover": {
-                            backgroundColor: tone.chip,
+                            backgroundColor: md3Theme.onPrimary,
                             "& span": {
                                 textDecoration: "line-through",
                             },

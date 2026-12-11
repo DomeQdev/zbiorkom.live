@@ -8,10 +8,6 @@
         "settings": "Settings",
         "executions": "Dispatches",
         "privacyPolicy": "Privacy policy",
-        "appearance": "Appearance",
-        "themeLight": "Light",
-        "themeDark": "Dark",
-        "themeSystem": "System",
         "switchTo": "Switch to",
         "yes": "Yes",
         "supportingRegulations": "Supporting regulations"
@@ -236,7 +232,8 @@
         "arrive": "Arrive by"
     },
     "Layers": {
-        "layers": "Layers"
+        "layers": "Layers",
+        "darkMode": "Dark mode"
     },
     "Attribution": {
         "attributions": "Attributions",

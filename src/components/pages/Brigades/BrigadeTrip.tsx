@@ -1,6 +1,4 @@
-import { ColorRole } from "material-color-lite";
-import { pickScheme } from "@/util/scheme";
-import { useIsDark } from "@/hooks/useThemeStore";
+import { ColorRole, generateDarkScheme } from "material-color-lite";
 import { ListItemButton } from "@mui/material";
 import { ETrip, ERoute, Trip } from "typings";
 import { Link, useParams } from "react-router-dom";
@@ -23,10 +21,9 @@ export default ({ trip, isActive, showRoute }: Props) => {
     const lastStop = trip[ETrip.lastStop];
     const distance = trip[ETrip.distance];
 
-    const isDark = useIsDark();
     const background = useMemo(
-        () => pickScheme(isDark)(trip[ETrip.route][ERoute.color], [ColorRole.SecondaryContainer]),
-        [trip, isDark],
+        () => generateDarkScheme(trip[ETrip.route][ERoute.color], [ColorRole.SecondaryContainer]),
+        [trip],
     ).secondaryContainer;
 
     return (

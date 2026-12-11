@@ -13,8 +13,8 @@ export default ({ icon, outlinedIcon, name, active, onClick }: Props) => {
     return (
         <ListItemButton
             sx={{
-                backgroundColor: active ? "background.default" : "transparent",
-                color: "text.primary",
+                backgroundColor: active ? "primary.main" : "transparent",
+                color: "hsla(0, 0%, 100%, 0.9)",
                 borderRadius: 2,
                 pointerEvents: active ? "none" : "auto",
                 padding: "6px 16px",

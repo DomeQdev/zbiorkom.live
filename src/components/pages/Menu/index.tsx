@@ -1,6 +1,5 @@
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { Box, IconButton, List, SwipeableDrawer, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material";
-import useThemeStore, { ThemeMode } from "@/hooks/useThemeStore";
+import { Box, IconButton, List, SwipeableDrawer } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import MenuItem from "./MenuItem";
 import { DiscordIcon, Logo } from "@/ui/Icon";
@@ -9,19 +8,16 @@ import {
     Email,
     EventNote,
     EventNoteOutlined,
-    DarkMode,
     Facebook,
     GitHub,
     History,
     Instagram,
     KeyboardArrowDown,
-    LightMode,
     Newspaper,
     Place,
     PlaceOutlined,
     Settings,
     SettingsOutlined,
-    SettingsBrightness,
 } from "@mui/icons-material";
 
 export default ({
@@ -37,8 +33,6 @@ export default ({
     const { pathname } = useLocation();
     const navigate = useNavigate();
     const { city } = useParams();
-    const mode = useThemeStore((state) => state.mode);
-    const setMode = useThemeStore((state) => state.setMode);
 
     const path = pathname.split("/")[2];
 
@@ -62,12 +56,12 @@ export default ({
                     display: "flex",
                     alignItems: "center",
                     paddingRight: 2,
-                    color: "text.primary",
+                    color: "hsla(0, 0%, 100%, 0.9)",
                     cursor: "pointer",
                 }}
                 onClick={() => navigate("/cities")}
             >
-                <Logo sx={{ width: 72, height: 72, fill: "var(--mui-palette-text-primary)" }} />
+                <Logo sx={{ width: 72, height: 72, fill: "hsla(0, 0%, 100%, 0.9)" }} />
 
                 <Box
                     sx={{
@@ -134,75 +128,31 @@ export default ({
                 />
             </List>
 
-            <Box sx={{ mx: 2, mt: 2, display: "flex", flexDirection: "column", gap: 0.5 }}>
-                <Typography variant="caption" color="text.secondary">
-                    {t("appearance")}
-                </Typography>
-
-                <ToggleButtonGroup
-                    exclusive
-                    fullWidth
-                    size="small"
-                    value={mode}
-                    onChange={(_, value: ThemeMode | null) => value && setMode(value)}
-                    sx={{
-                        "& .MuiToggleButton-root": {
-                            flexDirection: "column",
-                            gap: 0.25,
-                            padding: "6px 4px",
-                            textTransform: "none",
-                            fontSize: "0.75rem",
-                            lineHeight: 1.2,
-                            color: "text.primary",
-                            border: "1px solid var(--mui-palette-divider)",
-                        },
-                        "& .MuiToggleButton-root.Mui-selected": {
-                            backgroundColor: "background.default",
-                            color: "text.primary",
-                            fontWeight: 600,
-                        },
-                    }}
-                >
-                    <ToggleButton value="light" aria-label={t("themeLight")}>
-                        <LightMode fontSize="small" />
-                        {t("themeLight")}
-                    </ToggleButton>
-                    <ToggleButton value="dark" aria-label={t("themeDark")}>
-                        <DarkMode fontSize="small" />
-                        {t("themeDark")}
-                    </ToggleButton>
-                    <ToggleButton value="system" aria-label={t("themeSystem")}>
-                        <SettingsBrightness fontSize="small" />
-                        {t("themeSystem")}
-                    </ToggleButton>
-                </ToggleButtonGroup>
-            </Box>
-
             <div
                 style={{
                     position: "absolute",
                     bottom: 8,
                     left: 8,
-                    color: "var(--mui-palette-text-secondary)",
+                    color: "hsla(0, 0%, 100%, 0.6)",
                     display: "flex",
                     flexDirection: "column",
                 }}
             >
                 <Box>
                     <IconButton href="https://www.facebook.com/profile.php?id=61558868339377" target="_blank">
-                        <Facebook htmlColor="var(--mui-palette-text-secondary)" />
+                        <Facebook htmlColor="hsla(0, 0%, 100%, 0.6)" />
                     </IconButton>
                     <IconButton href="https://www.instagram.com/zbiorkom.live/" target="_blank">
-                        <Instagram htmlColor="var(--mui-palette-text-secondary)" />
+                        <Instagram htmlColor="hsla(0, 0%, 100%, 0.6)" />
                     </IconButton>
                     <IconButton href="https://github.com/DomeQdev/zbiorkom.live" target="_blank">
-                        <GitHub htmlColor="var(--mui-palette-text-secondary)" />
+                        <GitHub htmlColor="hsla(0, 0%, 100%, 0.6)" />
                     </IconButton>
                     <IconButton href="https://discord.gg/gUhMz2Wckf" target="_blank">
-                        <DiscordIcon htmlColor="var(--mui-palette-text-secondary)" />
+                        <DiscordIcon htmlColor="hsla(0, 0%, 100%, 0.6)" />
                     </IconButton>
                     <IconButton href="mailto:admin@zbiorkom.live" target="_blank">
-                        <Email htmlColor="var(--mui-palette-text-secondary)" />
+                        <Email htmlColor="hsla(0, 0%, 100%, 0.6)" />
                     </IconButton>
                 </Box>
 

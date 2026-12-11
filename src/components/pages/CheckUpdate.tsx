@@ -29,7 +29,7 @@ export default () => {
                     margin: "24px auto",
                     borderRadius: 1,
                     backgroundColor: "background.paper",
-                    color: "text.primary",
+                    color: "hsla(0, 0%, 100%, 0.9)",
                     width: "max-content",
                     height: "fit-content",
                     display: "flex",

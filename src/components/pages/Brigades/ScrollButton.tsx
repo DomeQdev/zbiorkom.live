@@ -1,8 +1,6 @@
 import { ArrowDropDown, ArrowDropUp } from "@mui/icons-material";
 import { Fab, Fade } from "@mui/material";
-import { ColorRole } from "material-color-lite";
-import { pickScheme } from "@/util/scheme";
-import { useIsDark } from "@/hooks/useThemeStore";
+import { ColorRole, generateDarkScheme } from "material-color-lite";
 import { useMemo } from "react";
 
 type Props = {
@@ -12,10 +10,9 @@ type Props = {
 };
 
 export default ({ scrollType, color, onClick }: Props) => {
-    const isDark = useIsDark();
     const { primaryContainer, onPrimaryContainer } = useMemo(
-        () => pickScheme(isDark)(color, [ColorRole.PrimaryContainer, ColorRole.OnPrimaryContainer]),
-        [color, isDark],
+        () => generateDarkScheme(color, [ColorRole.PrimaryContainer, ColorRole.OnPrimaryContainer]),
+        [color],
     );
 
     return (

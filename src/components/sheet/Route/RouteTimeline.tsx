@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
 import type { LineRun } from "@/util/routeLayout";
 import { fadeColor } from "@/util/tools";
-import { useIsDark } from "@/hooks/useThemeStore";
 
 type Props = {
     color: string;
@@ -17,9 +16,7 @@ type Props = {
 
 const NO_RUNS: LineRun[] = [];
 
-export const SHEET_BACKGROUND = "var(--sheet-bg)";
-const SHEET_BACKGROUND_DARK = "#1a1c19";
-const SHEET_BACKGROUND_LIGHT = "#f1f5ee";
+export const SHEET_BACKGROUND = "#1a1c19";
 
 export const laneX = (lane: number) => 24 + 20 * lane;
 
@@ -41,8 +38,7 @@ export default ({
     runs = NO_RUNS,
     children,
 }: Props) => {
-    const isDark = useIsDark();
-    const variantStroke = fadeColor(color, 0.5, isDark ? SHEET_BACKGROUND_DARK : SHEET_BACKGROUND_LIGHT); // variants fade towards the sheet
+    const variantStroke = fadeColor(color, 0.5, SHEET_BACKGROUND); // variants fade towards the sheet
     const stroke = main ? color : variantStroke;
     const outermost = Math.max(lane, ...runs.flatMap((run) => [run.from, run.to]));
     const width = 48 + 20 * outermost;

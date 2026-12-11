@@ -27,15 +27,8 @@
         <meta content="dark light" name="color-scheme" />
         <title>zbiorkom.live</title>
         <script>
-            (function () {
-                var mode = localStorage.getItem("themeMode") || "system";
-                var dark =
-                    mode === "system" ? matchMedia("(prefers-color-scheme: dark)").matches : mode === "dark";
-                var root = document.documentElement;
-                root.dataset.theme = dark ? "dark" : "light";
-                root.style.colorScheme = dark ? "dark" : "light";
-                root.style.background = dark ? "#1a1f26" : "#e2e8f0";
-            })();
+            document.documentElement.style.background =
+                localStorage.getItem("mapStyleBasicVariant") === "dark" ? "#1a1f26" : "#e2e8f0";
         </script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

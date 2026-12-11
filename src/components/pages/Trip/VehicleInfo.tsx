@@ -241,7 +241,7 @@ const Label = ({ title, icon, text }: { title: string; icon: ReactElement; text?
         sx={{
             py: 0,
             backgroundColor: "background.paper",
-            color: "text.primary",
+            color: "hsla(0, 0%, 100%, 0.9)",
             minHeight: 56,
         }}
     >

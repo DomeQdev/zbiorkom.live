@@ -11,8 +11,8 @@ export default memo(() => {
             fullScreen
             sx={{
                 "& .MuiDialog-paper": {
-                    backgroundColor: "background.default",
-                    color: "text.primary",
+                    backgroundColor: "#141314",
+                    color: "#fff",
                 },
             }}
         >

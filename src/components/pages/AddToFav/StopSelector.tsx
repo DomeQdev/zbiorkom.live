@@ -74,7 +74,7 @@ export default ({ destinations, onAdd }: Props) => {
                 disabled={!value}
                 sx={{
                     backgroundColor: "background.paper",
-                    color: "text.primary",
+                    color: "hsla(0, 0%, 100%, 0.87)",
                     transition: "background-color 0.2s, color 0.2s",
                 }}
             >

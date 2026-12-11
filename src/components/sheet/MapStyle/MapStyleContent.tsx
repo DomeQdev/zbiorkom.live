@@ -1,13 +1,20 @@
-import { Box, ButtonBase, Typography } from "@mui/material";
+import { Box, ButtonBase, FormControlLabel, Switch, Typography } from "@mui/material";
 import { MapStyleId, useMapStyleStore } from "@/hooks/useMapStyleStore";
 import { mapStyles, MapStyleDefinition } from "@/map/mapStyle";
 import { useShallow } from "zustand/react/shallow";
+import { useTranslation } from "react-i18next";
 
 const mapStyleEntries = Object.entries(mapStyles) as [MapStyleId, MapStyleDefinition][];
 
 export default () => {
-    const [selectedStyle, selectStyle] = useMapStyleStore(
-        useShallow((state) => [state.selectedStyle, state.selectStyle]),
+    const { t } = useTranslation("Layers");
+    const [selectedStyle, selectStyle, basicAppearance, setBasicAppearance] = useMapStyleStore(
+        useShallow((state) => [
+            state.selectedStyle,
+            state.selectStyle,
+            state.basicAppearance,
+            state.setBasicAppearance,
+        ]),
     );
 
     const selectedDefinition = mapStyles[selectedStyle] as MapStyleDefinition;
@@ -60,7 +67,12 @@ export default () => {
                     return (
                         <ButtonBase
                             data-selected={isSelected}
-                            onClick={() => selectStyle(id)}
+                            onClick={() => {
+                                selectStyle(id);
+                                if (!definition.supportsDark) {
+                                    setBasicAppearance("light");
+                                }
+                            }}
                         >
                             <img
                                 src={`/maps/${id}.webp`}
@@ -72,6 +84,18 @@ export default () => {
                     );
                 })}
             </Box>
+
+            {selectedDefinition.supportsDark && (
+                <FormControlLabel
+                    control={
+                        <Switch
+                            checked={basicAppearance === "dark"}
+                            onChange={(e) => setBasicAppearance(e.target.checked ? "dark" : "light")}
+                        />
+                    }
+                    label={t("darkMode")}
+                />
+            )}
 
             <Box
                 sx={{

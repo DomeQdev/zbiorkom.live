@@ -236,15 +236,3 @@ input[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
-
-html[data-theme="light"] .delay-delayed {
-    color: hsl(1, 75%, 42%);
-}
-
-html[data-theme="light"] .delay-early {
-    color: hsl(30, 100%, 33%);
-}
-
-html[data-theme="light"] .delay-none {
-    color: hsl(130, 70%, 28%);
-}

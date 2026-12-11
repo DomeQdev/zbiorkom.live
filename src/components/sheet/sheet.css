@@ -1,20 +1,8 @@
-html {
-    --sheet-bg: #f1f5ee;
-    --sheet-glass: #fffc;
-    --sheet-backdrop: rgba(0, 0, 0, 0.4);
-}
-
-html[data-theme="dark"] {
-    --sheet-bg: #1a1c19;
-    --sheet-glass: #0009;
-    --sheet-backdrop: rgba(0, 0, 0, 0.6);
-}
-
 [data-rsbs-overlay] {
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
     display: flex;
-    background: var(--sheet-bg);
+    background: #1a1c19;
     flex-direction: column;
     height: 0px;
     height: var(--rsbs-overlay-h, 0px);
@@ -62,7 +50,8 @@ html[data-theme="dark"] {
 [data-rsbs-backdrop] {
     top: -60px;
     bottom: -60px;
-    background-color: var(--sheet-backdrop);
+    background-color: rgba(0, 0, 0, 0.6);
+    background-color: var(--rsbs-backdrop-bg, rgba(0, 0, 0, 0.6));
     will-change: opacity;
     cursor: pointer;
     opacity: 1;
@@ -75,7 +64,7 @@ html[data-theme="dark"] {
 [data-rsbs-root]:after {
     content: "";
     pointer-events: none;
-    background: var(--sheet-bg);
+    background: #1a1c19;
     height: 1px;
     transform-origin: bottom;
     transform: scale3d(1, 0, 1);
@@ -192,7 +181,7 @@ html[data-theme="dark"] {
 @supports ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
     body:not(.disable-liquid-glass) [data-rsbs-overlay],
     body:not(.disable-liquid-glass) [data-rsbs-root]:after {
-        background: var(--sheet-glass) !important;
+        background: #0009 !important;
         -webkit-backdrop-filter: blur(10px) !important;
         backdrop-filter: blur(10px) !important;
     }

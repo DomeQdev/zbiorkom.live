@@ -57,7 +57,7 @@ export default () => {
                     marginRight: -0.5,
                     "& .MuiIconButton-root": {
                         backgroundColor: "background.paper",
-                        color: "text.primary",
+                        color: "hsla(0, 0%, 100%, 0.87)",
                         width: 35,
                         height: 35,
                         "& svg": {
