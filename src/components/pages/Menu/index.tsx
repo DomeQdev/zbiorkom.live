@@ -1,15 +1,5 @@
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import {
-    Box,
-    ButtonBase,
-    IconButton,
-    Link,
-    List,
-    SwipeableDrawer,
-    ToggleButton,
-    ToggleButtonGroup,
-    Typography,
-} from "@mui/material";
+import { Box, IconButton, List, SwipeableDrawer, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material";
 import useThemeStore, { ThemeMode } from "@/hooks/useThemeStore";
 import { useTranslation } from "react-i18next";
 import MenuItem from "./MenuItem";
@@ -24,9 +14,8 @@ import {
     GitHub,
     History,
     Instagram,
+    KeyboardArrowDown,
     LightMode,
-    LocationCityOutlined,
-    UnfoldMore,
     Newspaper,
     Place,
     PlaceOutlined,
@@ -53,12 +42,6 @@ export default ({
 
     const path = pathname.split("/")[2];
 
-    const iconButton = {
-        color: "text.secondary",
-        transition: "color 150ms ease, background-color 150ms ease",
-        "&:hover": { color: "text.primary" },
-    };
-
     return (
         <SwipeableDrawer
             anchor="left"
@@ -67,64 +50,53 @@ export default ({
             onClose={setClose}
             sx={{
                 "& .MuiDrawer-paper": {
-                    backgroundColor: "background.paper",
                     borderRadius: "0 16px 16px 0",
-                    width: 280,
-                    maxWidth: "calc(100vw - 48px)",
-                    display: "flex",
-                    flexDirection: "column",
-                    padding: 1.5,
-                    boxSizing: "border-box",
+                    minWidth: 240,
                 },
                 zIndex: 1400,
             }}
             disableSwipeToOpen
         >
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, px: 1, pt: 0.5, color: "text.primary" }}>
-                <Logo sx={{ width: 40, height: 40, flexShrink: 0, fill: "var(--mui-palette-text-primary)" }} />
-                <Typography sx={{ fontSize: 17, fontWeight: 500 }}>Zbiorkom.live</Typography>
-            </Box>
-
-            <ButtonBase
-                onClick={() => navigate("/cities")}
-                aria-label={`${t("changeCity")}: ${cities[city!]?.name ?? ""}`}
+            <Box
                 sx={{
                     display: "flex",
                     alignItems: "center",
-                    gap: 1.5,
-                    mt: 1.5,
-                    padding: "10px 12px 10px 16px",
-                    borderRadius: 6,
-                    backgroundColor: "background.default",
+                    paddingRight: 2,
                     color: "text.primary",
-                    textAlign: "left",
-                    transition: "background-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)",
-                    "@media (hover: hover) and (pointer: fine)": {
-                        "&:hover": { backgroundColor: "action.hover" },
-                    },
-                    "&:active": { transform: "scale(0.97)" },
-                    "&.Mui-focusVisible": { outline: "2px solid var(--mui-palette-primary-main)", outlineOffset: 3 },
-                    "@media (prefers-reduced-motion: reduce)": { "&:active": { transform: "none" } },
+                    cursor: "pointer",
                 }}
+                onClick={() => navigate("/cities")}
             >
-                <LocationCityOutlined sx={{ fontSize: 22, color: "text.secondary", flexShrink: 0 }} />
-                <Typography
-                    component="span"
+                <Logo sx={{ width: 72, height: 72, fill: "var(--mui-palette-text-primary)" }} />
+
+                <Box
                     sx={{
-                        flexGrow: 1,
-                        minWidth: 0,
-                        fontSize: 15,
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
+                        display: "flex",
+                        flexDirection: "column",
                     }}
                 >
-                    {cities[city!]?.name}
-                </Typography>
-                <UnfoldMore sx={{ fontSize: 20, color: "text.secondary", flexShrink: 0 }} />
-            </ButtonBase>
+                    <b>Zbiorkom.live</b>
+                    <span
+                        style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 2,
+                        }}
+                    >
+                        {cities[city!]?.name}
+                        <KeyboardArrowDown />
+                    </span>
+                </Box>
+            </Box>
 
-            <List component="nav" sx={{ display: "flex", flexDirection: "column", gap: 0.5, mt: 2, p: 0 }}>
+            <List
+                sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 1,
+                    mx: 1,
+                }}
+            >
                 <MenuItem
                     icon={<Place />}
                     outlinedIcon={<PlaceOutlined />}
@@ -162,109 +134,93 @@ export default ({
                 />
             </List>
 
-            <Box sx={{ flexGrow: 1, minHeight: 16 }} />
+            <Box sx={{ mx: 2, mt: 2, display: "flex", flexDirection: "column", gap: 0.5 }}>
+                <Typography variant="caption" color="text.secondary">
+                    {t("appearance")}
+                </Typography>
 
-            <ToggleButtonGroup
-                exclusive
-                fullWidth
-                size="small"
-                value={mode}
-                aria-label={t("appearance")}
-                onChange={(_, value: ThemeMode | null) => value && setMode(value)}
-                sx={{
-                    backgroundColor: "background.default",
-                    borderRadius: 6,
-                    padding: "4px",
-                    gap: "4px",
-                    "& .MuiToggleButton-root": {
-                        gap: 0.75,
-                        padding: "7px 4px",
-                        textTransform: "none",
-                        fontSize: 13,
-                        lineHeight: 1.2,
-                        color: "text.secondary",
-                        border: 0,
-                        borderRadius: "20px !important",
-                        transition: "background-color 150ms ease, color 150ms ease",
-                        "&:hover": { backgroundColor: "action.hover", color: "text.primary" },
-                    },
-                    "& .MuiToggleButton-root.Mui-selected, & .MuiToggleButton-root.Mui-selected:hover": {
-                        backgroundColor: "primary.main",
-                        color: "primary.contrastText",
-                    },
-                    "& .MuiSvgIcon-root": { fontSize: 18 },
-                }}
-            >
-                <ToggleButton value="light" aria-label={t("themeLight")}>
-                    <LightMode />
-                    {t("themeLight")}
-                </ToggleButton>
-                <ToggleButton value="dark" aria-label={t("themeDark")}>
-                    <DarkMode />
-                    {t("themeDark")}
-                </ToggleButton>
-                <ToggleButton value="system" aria-label={t("themeSystem")}>
-                    <SettingsBrightness />
-                    {t("themeSystem")}
-                </ToggleButton>
-            </ToggleButtonGroup>
-
-            <Box sx={{ mt: 1.5, color: "text.secondary" }}>
-                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                    <IconButton
-                        aria-label="Facebook"
-                        href="https://www.facebook.com/profile.php?id=61558868339377"
-                        target="_blank"
-                        sx={iconButton}
-                    >
-                        <Facebook />
-                    </IconButton>
-                    <IconButton
-                        aria-label="Instagram"
-                        href="https://www.instagram.com/zbiorkom.live/"
-                        target="_blank"
-                        sx={iconButton}
-                    >
-                        <Instagram />
-                    </IconButton>
-                    <IconButton
-                        aria-label="GitHub"
-                        href="https://github.com/DomeQdev/zbiorkom.live"
-                        target="_blank"
-                        sx={iconButton}
-                    >
-                        <GitHub />
-                    </IconButton>
-                    <IconButton aria-label="Discord" href="https://discord.gg/gUhMz2Wckf" target="_blank" sx={iconButton}>
-                        <DiscordIcon />
-                    </IconButton>
-                    <IconButton aria-label="E-mail" href="mailto:admin@zbiorkom.live" target="_blank" sx={iconButton}>
-                        <Email />
-                    </IconButton>
-                </Box>
-
-                <Box
+                <ToggleButtonGroup
+                    exclusive
+                    fullWidth
+                    size="small"
+                    value={mode}
+                    onChange={(_, value: ThemeMode | null) => value && setMode(value)}
                     sx={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        fontSize: 12,
-                        px: 1,
-                        pt: 0.5,
+                        "& .MuiToggleButton-root": {
+                            flexDirection: "column",
+                            gap: 0.25,
+                            padding: "6px 4px",
+                            textTransform: "none",
+                            fontSize: "0.75rem",
+                            lineHeight: 1.2,
+                            color: "text.primary",
+                            border: "1px solid var(--mui-palette-divider)",
+                        },
+                        "& .MuiToggleButton-root.Mui-selected": {
+                            backgroundColor: "background.default",
+                            color: "text.primary",
+                            fontWeight: 600,
+                        },
                     }}
                 >
-                    <Link
-                        href="/privacy-policy.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        color="inherit"
-                        underline="hover"
-                    >
-                        {t("privacyPolicy")}
-                    </Link>
-                    <span>&copy; zbiorkom.live</span>
-                </Box>
+                    <ToggleButton value="light" aria-label={t("themeLight")}>
+                        <LightMode fontSize="small" />
+                        {t("themeLight")}
+                    </ToggleButton>
+                    <ToggleButton value="dark" aria-label={t("themeDark")}>
+                        <DarkMode fontSize="small" />
+                        {t("themeDark")}
+                    </ToggleButton>
+                    <ToggleButton value="system" aria-label={t("themeSystem")}>
+                        <SettingsBrightness fontSize="small" />
+                        {t("themeSystem")}
+                    </ToggleButton>
+                </ToggleButtonGroup>
             </Box>
+
+            <div
+                style={{
+                    position: "absolute",
+                    bottom: 8,
+                    left: 8,
+                    color: "var(--mui-palette-text-secondary)",
+                    display: "flex",
+                    flexDirection: "column",
+                }}
+            >
+                <Box>
+                    <IconButton href="https://www.facebook.com/profile.php?id=61558868339377" target="_blank">
+                        <Facebook htmlColor="var(--mui-palette-text-secondary)" />
+                    </IconButton>
+                    <IconButton href="https://www.instagram.com/zbiorkom.live/" target="_blank">
+                        <Instagram htmlColor="var(--mui-palette-text-secondary)" />
+                    </IconButton>
+                    <IconButton href="https://github.com/DomeQdev/zbiorkom.live" target="_blank">
+                        <GitHub htmlColor="var(--mui-palette-text-secondary)" />
+                    </IconButton>
+                    <IconButton href="https://discord.gg/gUhMz2Wckf" target="_blank">
+                        <DiscordIcon htmlColor="var(--mui-palette-text-secondary)" />
+                    </IconButton>
+                    <IconButton href="mailto:admin@zbiorkom.live" target="_blank">
+                        <Email htmlColor="var(--mui-palette-text-secondary)" />
+                    </IconButton>
+                </Box>
+
+                <a
+                    style={{
+                        fontSize: "0.75rem",
+                        cursor: "pointer",
+                        textDecoration: "none",
+                        color: "inherit",
+                    }}
+                    href="/privacy-policy.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    {t("privacyPolicy")}
+                </a>
+                <span style={{ fontSize: "0.75rem" }}>&copy; zbiorkom.live</span>
+            </div>
         </SwipeableDrawer>
     );
 };
