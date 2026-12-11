@@ -62,8 +62,8 @@ export default () => {
             open={!!type}
             style={
                 {
-                    "--rsbs-handle-bg": "hsla(0, 0%, 100%, 0.6)",
-                    color: "hsla(0, 0%, 100%, 0.9)",
+                    "--rsbs-handle-bg": "color-mix(in srgb, currentColor 40%, transparent)",
+                    color: "var(--mui-palette-text-primary)",
                     position: "absolute",
                     zIndex: 1299,
                 } as React.CSSProperties

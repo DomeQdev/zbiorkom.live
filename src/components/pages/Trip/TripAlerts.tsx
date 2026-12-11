@@ -1,6 +1,7 @@
 import { Box, Button, Dialog, DialogContent, DialogTitle, IconButton, Typography } from "@mui/material";
 import { ArrowBack, CheckCircleOutline, OpenInNew, Warning } from "@mui/icons-material";
 import { useRef } from "react";
+import { useIsDark } from "@/hooks/useThemeStore";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Alert as AlertTuple, EAlert } from "typings";
@@ -11,8 +12,10 @@ import Markdown from "@/ui/Markdown";
 import useVehicleStore from "@/hooks/useVehicleStore";
 import { getCityFromUrl, getCityTimezone } from "@/util/tools";
 
-const ALERT_BACKGROUND = "#463a00";
-const ALERT_TEXT = "#ffe082";
+const ALERT_COLORS = {
+    dark: { background: "#463a00", text: "#ffe082" },
+    light: { background: "#ffecb3", text: "#4a3b00" },
+};
 
 export default () => {
     const alerts = useVehicleStore((state) => state.alerts);
@@ -100,6 +103,7 @@ export default () => {
 
 const AlertCard = ({ alert, timezone }: { alert: AlertTuple; timezone: string }) => {
     const { t, i18n } = useTranslation("Vehicle");
+    const isDark = useIsDark();
 
     const formatMoment = (timestamp: number) =>
         new Intl.DateTimeFormat(i18n.language, {
@@ -130,8 +134,8 @@ const AlertCard = ({ alert, timezone }: { alert: AlertTuple; timezone: string })
                 gap: 0.75,
                 padding: 2,
                 borderRadius: "20px",
-                backgroundColor: ALERT_BACKGROUND,
-                color: ALERT_TEXT,
+                backgroundColor: ALERT_COLORS[isDark ? "dark" : "light"].background,
+                color: ALERT_COLORS[isDark ? "dark" : "light"].text,
             }}
         >
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>

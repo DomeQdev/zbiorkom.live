@@ -8,6 +8,10 @@
         "settings": "Ustawienia",
         "executions": "Co wyjechało?",
         "privacyPolicy": "Polityka prywatności",
+        "appearance": "Wygląd",
+        "themeLight": "Jasny",
+        "themeDark": "Ciemny",
+        "themeSystem": "Systemowy",
         "switchTo": "Przełączyć na",
         "yes": "Tak",
         "supportingRegulations": "Regulamin wspierania"
@@ -236,8 +240,7 @@
         "arrive": "Przyjazd o"
     },
     "Layers": {
-        "layers": "Warstwy",
-        "darkMode": "Ciemny motyw"
+        "layers": "Warstwy"
     },
     "Attribution": {
         "attributions": "Atrybucje",

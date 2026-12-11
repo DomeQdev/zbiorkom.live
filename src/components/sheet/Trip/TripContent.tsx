@@ -9,7 +9,9 @@ import { useMemo, useRef, useEffect } from "react";
 import Alert from "@/ui/Alert";
 import { useTranslation } from "react-i18next";
 import { Report, Warning } from "@mui/icons-material";
-import { ColorRole, generateDarkScheme } from "material-color-lite";
+import { ColorRole } from "material-color-lite";
+import { pickScheme } from "@/util/scheme";
+import { useIsDark } from "@/hooks/useThemeStore";
 import { useFollowStore } from "@/hooks/useFollowStore";
 
 const VirtuosoComponents = {
@@ -33,16 +35,17 @@ export default () => {
     );
     const { isFollowing, setIsFollowing } = useFollowStore();
 
+    const isDark = useIsDark();
     const color: [string, string, string] = useMemo(() => {
         if (!trip) return ["#000", "#fff", "#000"];
 
-        const { primary, onPrimary } = generateDarkScheme(trip[ETrip.route][ERoute.color], [
+        const { primary, onPrimary } = pickScheme(isDark)(trip[ETrip.route][ERoute.color], [
             ColorRole.Primary,
             ColorRole.OnPrimary,
         ]);
 
         return [trip[ETrip.route][ERoute.color], primary, onPrimary];
-    }, [trip]);
+    }, [trip, isDark]);
 
     const stopsLength = itinerary?.[EItinerary.stops].length;
 

@@ -4,7 +4,7 @@ import { Map } from "@vis.gl/react-maplibre";
 import { useLocation } from "react-router-dom";
 import cities, { DEFAULT_LOCATION } from "cities";
 import { useMapStyleStore } from "@/hooks/useMapStyleStore";
-import { useShallow } from "zustand/react/shallow";
+import { useIsDark } from "@/hooks/useThemeStore";
 import { useMapEntry } from "@/hooks/useGoBack";
 
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -12,13 +12,12 @@ import "maplibre-gl/dist/maplibre-gl.css";
 export default memo(({ children }: { children: ReactElement[] }) => {
     const { pathname } = useLocation();
     useMapEntry();
-    const [selectedStyle, basicAppearance] = useMapStyleStore(
-        useShallow((state) => [state.selectedStyle, state.basicAppearance]),
-    );
+    const selectedStyle = useMapStyleStore((state) => state.selectedStyle);
+    const isDark = useIsDark();
 
     useEffect(() => {
         const className = "map-dark";
-        const shouldEnable = basicAppearance === "dark";
+        const shouldEnable = isDark && !!mapStyles[selectedStyle]?.supportsDark;
 
         if (shouldEnable) {
             document.body.classList.add(className);
@@ -26,7 +25,7 @@ export default memo(({ children }: { children: ReactElement[] }) => {
         return () => {
             document.body.classList.remove(className);
         };
-    }, [selectedStyle, basicAppearance]);
+    }, [selectedStyle, isDark]);
 
     const initialViewState = useMemo(() => {
         const urlParams = new URLSearchParams(window.location.search);

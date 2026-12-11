@@ -1,5 +1,6 @@
-import useThemeStore from "@/hooks/useThemeStore";
-import { ColorRole, generateDarkScheme } from "material-color-lite";
+import useThemeStore, { useIsDark } from "@/hooks/useThemeStore";
+import { pickScheme } from "@/util/scheme";
+import { ColorRole } from "material-color-lite";
 import { useMemo } from "react";
 
 // Material Design 3 tonal roles used across the "Co wyjechało?" view. Derived from the
@@ -29,7 +30,8 @@ export type ExecutionScheme = Record<(typeof roles)[number], string>;
 
 export default (): ExecutionScheme => {
     const color = useThemeStore((state) => state.color);
-    return useMemo(() => generateDarkScheme(color, roles), [color]);
+    const isDark = useIsDark();
+    return useMemo(() => pickScheme(isDark)(color, roles), [color, isDark]);
 };
 
 // Delay is reported in seconds (positive = late, negative = early). Rounded to whole

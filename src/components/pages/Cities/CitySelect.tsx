@@ -65,7 +65,7 @@ export default ({ cities, onCityClick }: Props) => {
                 sx={{
                     px: 1,
                     "& .MuiInputBase-root": {
-                        backgroundColor: "#333",
+                        backgroundColor: "var(--c-row)",
                     },
                 }}
                 slotProps={{
@@ -117,11 +117,11 @@ const CityList = ({ cities, needle, onCityClick, starredCities, setStarredCities
                 flexDirection: "column",
                 gap: 0.25,
                 "& .MuiListItemButton-root": {
-                    backgroundColor: "#333",
+                    backgroundColor: "var(--c-row)",
                     marginX: 1,
                     borderRadius: 0,
                     "&:hover": {
-                        backgroundColor: "#444",
+                        backgroundColor: "var(--c-row-hover)",
                         "& .MuiTypography-body1": {
                             fontWeight: 600,
                         },
@@ -168,12 +168,12 @@ const CityList = ({ cities, needle, onCityClick, starredCities, setStarredCities
                             sx={{
                                 marginLeft: -1,
                                 marginRight: 1,
-                                backgroundColor: isStarred ? "#534600" : "transparent",
-                                color: isStarred ? "#f8e287" : "inherit",
+                                backgroundColor: isStarred ? "var(--c-star-bg)" : "transparent",
+                                color: isStarred ? "var(--c-star-fg)" : "inherit",
                                 transition: "background-color 0.15s ease, color 0.15s ease",
                                 "&:hover": {
-                                    backgroundColor: isStarred ? "#534600" : "#444",
-                                    color: isStarred ? "#f8e287" : "inherit",
+                                    backgroundColor: isStarred ? "var(--c-star-bg)" : "var(--c-row-hover)",
+                                    color: isStarred ? "var(--c-star-fg)" : "inherit",
                                 },
                             }}
                         >
@@ -257,7 +257,7 @@ const Agencies = ({ city, needle }: { city: City; needle: string }) => {
                 "& .MuiTypography-root": {
                     fontSize: 12,
                     lineHeight: 1.4,
-                    color: "#c4c7c5",
+                    color: "var(--c-sub)",
                 },
             }}
         >
@@ -268,7 +268,7 @@ const Agencies = ({ city, needle }: { city: City; needle: string }) => {
                     key={name}
                     variant="caption"
                     sx={{
-                        backgroundColor: "#292a2d",
+                        backgroundColor: "var(--c-chip)",
                         borderRadius: 1,
                         paddingX: 1,
                         paddingY: 0.25,
@@ -282,7 +282,7 @@ const Agencies = ({ city, needle }: { city: City; needle: string }) => {
                 <Typography
                     variant="caption"
                     sx={{
-                        backgroundColor: "#444",
+                        backgroundColor: "var(--c-chip-alt)",
                         borderRadius: 1,
                         paddingX: 1,
                         paddingY: 0.25,
