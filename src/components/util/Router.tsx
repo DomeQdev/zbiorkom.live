@@ -6,6 +6,8 @@ import BackendError from "@/pages/BackendError";
 import LocationMarker from "@/map/LocationMarker";
 import Sheet from "@/sheet/Sheet";
 import Root from "@/pages/Root";
+// not lazy: React's Suspense reveal throttle would delay the main screen by ~300 ms
+import City from "@/pages/City";
 import Map from "@/map/Map";
 
 const AddToFav = lazy(() => import("@/pages/AddToFav"));
@@ -30,7 +32,6 @@ const TripAlerts = lazy(() => import("@/pages/Trip/TripAlerts"));
 const VehicleInfo = lazy(() => import("@/pages/Trip/VehicleInfo"));
 
 const Cities = lazy(() => import("@/pages/Cities"));
-const City = lazy(() => import("@/pages/City"));
 const Error = lazy(() => import("@/pages/Error"));
 const Executions = lazy(() => import("@/pages/Executions"));
 const FavoriteStops = lazy(() => import("@/pages/FavoriteStops"));
@@ -74,11 +75,7 @@ export default () => {
                     children: [
                         {
                             path: "",
-                            element: (
-                                <Suspense>
-                                    <City />
-                                </Suspense>
-                            ),
+                            element: <City />,
                             children: [
                                 {
                                     path: "search",
