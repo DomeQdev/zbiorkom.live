@@ -13,11 +13,11 @@ const errorIcons = {
 export default () => {
     const { t } = useTranslation("Backend");
     const status = useBackendStore((state) => state.status);
+    const failed = useBackendStore((state) => state.failed);
     const errorKind = useBackendStore((state) => state.errorKind);
     const load = useBackendStore((state) => state.load);
 
-    // a failed load leaves the store on "error"; a retry flips it to "loading" and keeps the dialog up
-    if (status === "ready") return null;
+    if (!failed) return null;
 
     const Icon = errorIcons[errorKind];
     const loading = status === "loading";

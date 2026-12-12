@@ -26,6 +26,10 @@
         <meta name="theme-color" content="#276b2b" />
         <meta content="dark light" name="color-scheme" />
         <title>zbiorkom.live</title>
+        <script>
+            document.documentElement.style.background =
+                localStorage.getItem("mapStyleBasicVariant") === "dark" ? "#1a1f26" : "#e2e8f0";
+        </script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link

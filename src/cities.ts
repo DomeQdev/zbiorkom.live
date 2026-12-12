@@ -41,6 +41,40 @@ export const isOnline = async (): Promise<boolean> => {
     }
 };
 
+const CACHE_KEY = "citiesCache:v6";
+
+const applyCities = (list: any[]) => {
+    for (const id of Object.keys(cities)) delete cities[id];
+    cityList.length = 0;
+
+    for (const c of list) {
+        const city: City = {
+            id: c.id,
+            name: c.name,
+            description: c.description,
+            location: c.location,
+            timezone: c.timezone || DEFAULT_TIMEZONE,
+            agencies: c.agencies,
+            virtual: c.virtual,
+        };
+
+        cities[c.id] = city;
+        cityList.push(city);
+    }
+};
+
+export const loadCachedCities = (): boolean => {
+    try {
+        const list = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (!Array.isArray(list) || !list.length) return false;
+
+        applyCities(list);
+        return true;
+    } catch {
+        return false;
+    }
+};
+
 export const loadCities = async () => {
     let res: Response;
 
@@ -60,23 +94,11 @@ export const loadCities = async () => {
 
     if (data.error || !res.ok || !data.cities?.length) throw new BackendError("server");
 
-    for (const id of Object.keys(cities)) delete cities[id];
-    cityList.length = 0;
+    applyCities(data.cities);
 
-    for (const c of data.cities) {
-        const city: City = {
-            id: c.id,
-            name: c.name,
-            description: c.description,
-            location: c.location,
-            timezone: c.timezone || DEFAULT_TIMEZONE,
-            agencies: c.agencies,
-            virtual: c.virtual,
-        };
-
-        cities[c.id] = city;
-        cityList.push(city);
-    }
+    try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(data.cities));
+    } catch {}
 };
 
 export default cities;
