@@ -150,7 +150,16 @@
         "searchCities": "Wyszukaj miasto",
         "containsAgencies": "Zawiera",
         "useStopCodeAsIcon": "Użyj numeru przystanku jako ikony",
-        "disableLiquidGlass": "Wyłącz efekt rozmytego szkła"
+        "disableLiquidGlass": "Wyłącz efekt rozmytego szkła",
+        "countries": "Kraje",
+        "otherCountries": "Inne kraje",
+        "citiesCount_one": "{{count}} miasto",
+        "citiesCount_few": "{{count}} miasta",
+        "citiesCount_many": "{{count}} miast",
+        "citiesCount_other": "{{count}} miasta",
+        "showMap": "Mapa",
+        "showList": "Lista",
+        "pickOnMap": "Wybierz miasto na mapie"
     },
     "Languages": {
         "en": "Angielski",

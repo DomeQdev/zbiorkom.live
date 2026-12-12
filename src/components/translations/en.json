@@ -146,7 +146,14 @@
         "searchCities": "Search cities",
         "containsAgencies": "Contains",
         "useStopCodeAsIcon": "Use stop code as icon",
-        "disableLiquidGlass": "Disable liquid glass effect"
+        "disableLiquidGlass": "Disable liquid glass effect",
+        "countries": "Countries",
+        "otherCountries": "Other countries",
+        "citiesCount_one": "{{count}} city",
+        "citiesCount_other": "{{count}} cities",
+        "showMap": "Map",
+        "showList": "List",
+        "pickOnMap": "Pick a city on the map"
     },
     "Languages": {
         "en": "English",

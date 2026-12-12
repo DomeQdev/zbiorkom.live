@@ -52,6 +52,7 @@ const applyCities = (list: any[]) => {
             id: c.id,
             name: c.name,
             description: c.description,
+            category: c.category,
             location: c.location,
             timezone: c.timezone || DEFAULT_TIMEZONE,
             agencies: c.agencies,

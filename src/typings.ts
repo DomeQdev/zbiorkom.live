@@ -37,6 +37,8 @@ export interface City {
     timezone: string;
     zoom?: number;
     description?: string;
+    // the country folder the backend keeps the city in, e.g. "poland" or "sweden"
+    category?: string;
     showNewTag?: boolean;
     disableBrigades?: boolean;
     virtual?: boolean;
