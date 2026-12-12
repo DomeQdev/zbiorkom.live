@@ -12,9 +12,14 @@ export default () => {
         window.appBooted = true;
 
         const onUpdating = () => setLoadingUpdate(true);
+        const onSettled = () => setLoadingUpdate(false);
         window.addEventListener("sw-updating", onUpdating);
+        window.addEventListener("sw-update-settled", onSettled);
 
-        return () => window.removeEventListener("sw-updating", onUpdating);
+        return () => {
+            window.removeEventListener("sw-updating", onUpdating);
+            window.removeEventListener("sw-update-settled", onSettled);
+        };
     }, []);
 
     return (

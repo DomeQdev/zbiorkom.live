@@ -65,6 +65,18 @@
                             if (!isUpdate) return;
                             window.swUpdating = true;
                             window.dispatchEvent(new Event("sw-updating"));
+
+                            // Once the download is over, hide the progress: a good build takes over at once
+                            // (skipWaiting) and the page reloads, while a broken one (e.g. a file missing on
+                            // the server) ends up redundant or waiting forever, and must not leave it showing.
+                            var worker = registration.installing;
+                            if (!worker) return;
+
+                            worker.addEventListener("statechange", function () {
+                                if (worker.state === "installing") return;
+                                window.swUpdating = false;
+                                window.dispatchEvent(new Event("sw-update-settled"));
+                            });
                         });
                     });
 
