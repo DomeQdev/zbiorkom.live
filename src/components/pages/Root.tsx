@@ -14,17 +14,19 @@ export default () => {
     const { city } = useParams();
     const goBack = useGoBack();
     const ready = useBackendStore((state) => state.status === "ready");
+    const synced = useBackendStore((state) => state.synced);
 
     const showBackButton = !!pathname.split("/")[3];
 
     useEffect(() => {
         if (!ready) return;
 
+        // a city missing from the cached list may still exist on the server: wait for the refresh
         if (!city || !cities[city]) {
-            navigate("/cities");
+            if (synced) navigate("/cities");
             return;
         }
-    }, [city, ready]);
+    }, [city, ready, synced]);
 
     return (
         <>

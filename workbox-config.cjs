@@ -48,8 +48,10 @@ module.exports = {
                 cacheableResponse: { statuses: [0, 200] },
             },
         },
+        // a function, not a RegExp: Workbox matches a RegExp against a cross-origin URL only when it
+        // matches from the start, so /\.woff2$/ would skip fonts.gstatic.com
         {
-            urlPattern: /\.woff2$/,
+            urlPattern: ({ url }) => url.pathname.endsWith(".woff2"),
             handler: "CacheFirst",
             options: {
                 cacheName: "fonts",

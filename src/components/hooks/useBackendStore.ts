@@ -5,6 +5,9 @@ type BackendState = {
     status: "loading" | "ready" | "error";
     errorKind: BackendErrorKind;
     failed: boolean;
+    // true once a network load has settled (succeeded or failed). Until then the city list may come
+    // from the localStorage cache and be stale, so "city not found" must not be acted on yet.
+    synced: boolean;
     // bumped when cities first load — remounts the router so the freshly loaded cities are used
     version: number;
     load: () => Promise<void>;
@@ -16,6 +19,7 @@ const useBackendStore = create<BackendState>((set, get) => ({
     status: hasCache ? "ready" : "loading",
     errorKind: "unknown",
     failed: false,
+    synced: false,
     version: 0,
 
     load: async () => {
@@ -28,14 +32,19 @@ const useBackendStore = create<BackendState>((set, get) => ({
             set({
                 status: "ready",
                 failed: false,
+                synced: true,
                 version: wasReady ? get().version : get().version + 1,
             });
         } catch (error) {
-            if (wasReady) return;
+            if (wasReady) {
+                set({ synced: true });
+                return;
+            }
 
             set({
                 status: "error",
                 failed: true,
+                synced: true,
                 errorKind: error instanceof BackendError ? error.kind : "unknown",
             });
         }
