@@ -100,6 +100,8 @@ export default ({
                     filterOptions={routeFilter}
                     autoHighlight
                     getOptionLabel={(option) => option[ERoute.name]}
+                    // Names repeat across agencies (e.g. 18, 19), and the default key is the label
+                    getOptionKey={(option) => option[ERoute.id]}
                     isOptionEqualToValue={(option, value) => option[ERoute.id] === value[ERoute.id]}
                     onChange={(_, value) => {
                         setRoute(value ? value[ERoute.id] : "");
