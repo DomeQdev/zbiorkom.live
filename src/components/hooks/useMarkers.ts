@@ -2,9 +2,11 @@ import useFilterStore from "./useFilterStore";
 import { useShallow } from "zustand/react/shallow";
 import { useEffect, useState, useMemo } from "react";
 import { useMap } from "@vis.gl/react-maplibre";
-import { ERoute, MapData, Stop } from "typings";
+import { ERoute, Stop, Vehicle } from "typings";
 import { useEventQuery } from "./useEventQuery";
 import { decodeDots } from "@/util/tools";
+
+const NO_VEHICLES: Vehicle[] = []; // one array, so that effects on it don't run each render
 
 type Props = {
     city: string;
@@ -86,7 +88,12 @@ export default ({ city, moveBadge }: Props) => {
     }, [isFiltering, mapState, routes, models, tempRoutes, tempModels]);
 
     const { data, initialData } = useEventQuery<
-        { positions: any[]; dots: string; bbox?: [number, number, number, number]; attributions?: number[] },
+        {
+            positions: Vehicle[];
+            dots: string;
+            bbox?: [number, number, number, number];
+            attributions?: number[];
+        },
         { stops: Stop[]; suggestedCity?: string; attributions?: number[] }
     >(city, endpoint || "", { enabled: !!endpoint, resetKey: city });
 
@@ -108,7 +115,8 @@ export default ({ city, moveBadge }: Props) => {
 
     return {
         useDots: !!dots?.features.length,
-        vehicles: data?.positions || [],
+        vehicles: data?.positions || NO_VEHICLES,
+        isLoaded: !!data,
         dots,
         stops: initialData?.stops || [],
         geoJson: undefined,

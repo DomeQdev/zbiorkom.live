@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Layer, Marker, Source } from "@vis.gl/react-maplibre";
 import VehicleMarker from "./VehicleMarker";
@@ -14,7 +14,8 @@ import { EStop, EVehicle, Vehicle } from "typings";
 import cities from "cities";
 import { useTranslation } from "react-i18next";
 import { buildCitySuffix } from "@/util/tools";
-import { christmasKey, useChristmasKeys, useQueryChristmasPages } from "@/hooks/useQueryChristmas";
+import { christmasKey, useChristmasKeys } from "@/hooks/useQueryChristmas";
+import useChristmasMarkers from "@/hooks/useChristmasMarkers";
 
 export default ({ city }: { city: string }) => {
     const [routes, models] = useFilterStore(useShallow((state) => [state.routes, state.models]));
@@ -22,7 +23,7 @@ export default ({ city }: { city: string }) => {
     const { t } = useTranslation("Menu");
     const navigate = useNavigate();
 
-    const { vehicles, dots, stops, useDots, suggestedCity, attributions } = useMarkers({
+    const { vehicles, isLoaded, dots, stops, useDots, suggestedCity, attributions } = useMarkers({
         city,
         moveBadge: () => {
             badgeRef.current?.animate(
@@ -40,19 +41,8 @@ export default ({ city }: { city: string }) => {
     const showFleet = localStorage.getItem("fleet") === "true";
     const isFiltering = routes.length || models.length;
 
-    const { data: christmasPages } = useQueryChristmasPages();
-    const christmasPositions = useMemo(
-        () =>
-            (christmasPages || [])
-                .filter((page) => page.cities.includes(city))
-                .flatMap((page) => page.vehicles)
-                .flatMap((vehicle) => (vehicle.position ? [vehicle.position] : [])),
-        [christmasPages, city],
-    );
     const christmasKeys = useChristmasKeys();
-    const shownKeys = new Set(
-        vehicles.map((vehicle) => christmasKey(vehicle[EVehicle.city], vehicle[EVehicle.id])),
-    );
+    const christmasVehicles = useChristmasMarkers(city, vehicles, isLoaded && !useDots && !isFiltering);
 
     const openVehicle = (vehicle: Vehicle) =>
         navigate(
@@ -65,35 +55,21 @@ export default ({ city }: { city: string }) => {
             {useDots && <DotMarkers dots={dots!} />}
 
             {!useDots &&
-                vehicles.map((vehicle) => (
-                    <VehicleMarker
-                        key={vehicle[EVehicle.id]}
-                        vehicle={vehicle as Vehicle}
-                        showBrigade={showBrigade}
-                        showFleet={showFleet}
-                        christmas={christmasKeys.has(
-                            christmasKey(vehicle[EVehicle.city], vehicle[EVehicle.id]),
-                        )}
-                        onClick={() => openVehicle(vehicle as Vehicle)}
-                    />
-                ))}
+                [...vehicles, ...christmasVehicles].map((vehicle) => {
+                    // the same key wherever the vehicle comes from, so its marker moves instead of remounting
+                    const key = christmasKey(vehicle[EVehicle.city], vehicle[EVehicle.id]);
 
-            {!useDots &&
-                christmasPositions
-                    .filter(
-                        (position) =>
-                            !shownKeys.has(christmasKey(position[EVehicle.city], position[EVehicle.id])),
-                    )
-                    .map((position) => (
+                    return (
                         <VehicleMarker
-                            key={`christmas-${position[EVehicle.city]}-${position[EVehicle.id]}`}
-                            vehicle={position}
+                            key={key}
+                            vehicle={vehicle}
                             showBrigade={showBrigade}
                             showFleet={showFleet}
-                            christmas
-                            onClick={() => openVehicle(position)}
+                            christmas={christmasKeys.has(key)}
+                            onClick={() => openVehicle(vehicle)}
                         />
-                    ))}
+                    );
+                })}
 
             {stops.map((stop) => (
                 <Marker
