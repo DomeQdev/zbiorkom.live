@@ -10,10 +10,14 @@ type BackendState = {
     synced: boolean;
     // bumped when cities first load — remounts the router so the freshly loaded cities are used
     version: number;
+    session: string | null; // this run's, never stored
+    sessionAt: number; // epoch ms it came in at
     load: () => Promise<void>;
+    renewSession: () => void;
 };
 
 const hasCache = loadCachedCities();
+let renewing = false;
 
 const useBackendStore = create<BackendState>((set, get) => ({
     status: hasCache ? "ready" : "loading",
@@ -21,19 +25,23 @@ const useBackendStore = create<BackendState>((set, get) => ({
     failed: false,
     synced: false,
     version: 0,
+    session: null,
+    sessionAt: 0,
 
     load: async () => {
         const wasReady = get().status === "ready";
         if (!wasReady) set({ status: "loading" });
 
         try {
-            await loadCities();
+            const session = await loadCities();
 
             set({
                 status: "ready",
                 failed: false,
                 synced: true,
                 version: wasReady ? get().version : get().version + 1,
+                session,
+                sessionAt: Date.now(),
             });
         } catch (error) {
             if (wasReady) {
@@ -48,6 +56,19 @@ const useBackendStore = create<BackendState>((set, get) => ({
                 errorKind: error instanceof BackendError ? error.kind : "unknown",
             });
         }
+    },
+
+    // the backend refuses a session a day old; until a new one is in, requests go by their plain url
+    renewSession: () => {
+        if (renewing) return;
+        renewing = true;
+
+        loadCities()
+            .then((session) => set({ session, sessionAt: Date.now() }))
+            .catch(() => {}) // the next request asks again
+            .finally(() => {
+                renewing = false;
+            });
     },
 }));
 

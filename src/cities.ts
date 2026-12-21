@@ -43,6 +43,8 @@ export const isOnline = async (): Promise<boolean> => {
 
 const CACHE_KEY = "citiesCache:v6";
 
+let citiesHash = ""; // of the list in hand, so the handshake sends one only when it has changed
+
 const applyCities = (list: any[]) => {
     for (const id of Object.keys(cities)) delete cities[id];
     cityList.length = 0;
@@ -66,26 +68,28 @@ const applyCities = (list: any[]) => {
 
 export const loadCachedCities = (): boolean => {
     try {
-        const list = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-        if (!Array.isArray(list) || !list.length) return false;
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (!cached?.hash || !cached.cities?.length) return false;
 
-        applyCities(list);
+        applyCities(cached.cities);
+        citiesHash = cached.hash;
         return true;
     } catch {
         return false;
     }
 };
 
-export const loadCities = async () => {
+// the handshake: refreshes the city list if it has changed and returns a new session
+export const loadCities = async (): Promise<string> => {
     let res: Response;
 
     try {
-        res = await timedFetch(`${Gay.base}/api6.1`, REQUEST_TIMEOUT);
+        res = await timedFetch(`${Gay.base}/api6.1?h=${citiesHash}`, REQUEST_TIMEOUT);
     } catch {
         throw new BackendError((await isOnline()) ? "server" : "network");
     }
 
-    let data: { cities?: any[]; error?: string };
+    let data: { hash: string; cities?: any[]; session: string; error?: string };
 
     try {
         data = await res.json();
@@ -93,13 +97,18 @@ export const loadCities = async () => {
         throw new BackendError("server");
     }
 
-    if (data.error || !res.ok || !data.cities?.length) throw new BackendError("server");
+    if (data.error || !res.ok || (!data.cities?.length && !cityList.length)) throw new BackendError("server");
 
-    applyCities(data.cities);
+    if (data.cities?.length) {
+        applyCities(data.cities);
+        citiesHash = data.hash;
 
-    try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify(data.cities));
-    } catch {}
+        try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ hash: data.hash, cities: data.cities }));
+        } catch {}
+    }
+
+    return data.session;
 };
 
 export default cities;

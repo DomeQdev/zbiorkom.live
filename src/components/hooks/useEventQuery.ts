@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { sessionUrl } from "@/util/session";
+import useBackendStore from "./useBackendStore";
 
 type QueryLoadingState = {
     loading?: boolean;
@@ -37,6 +39,7 @@ export function useEventQuery<T = any, I = T>(
     // Use ref instead of state to prevent recreational loop of the connect function
     const retryCount = useRef(0);
     const esRef = useRef<EventSource | null>(null);
+    const synced = useBackendStore((state) => state.synced);
 
     const connect = useCallback(() => {
         if (!enabled || !city || document.hidden) {
@@ -55,8 +58,9 @@ export function useEventQuery<T = any, I = T>(
         setIsLoading(true);
         setError(undefined);
 
-        const url = `${Gay.base}/api6.1/${city}/${endpoint}`;
-        const es = new EventSource(url);
+        if (!synced) return; // the session comes with the first handshake
+
+        const es = new EventSource(sessionUrl(`${Gay.base}/api6.1/${city}/${endpoint}`));
         esRef.current = es;
 
         let terminalError = false;
@@ -111,9 +115,11 @@ export function useEventQuery<T = any, I = T>(
                 return;
             }
 
-            if (retryCount.current < 5) {
-                retryCount.current++;
-            } else {
+            // closed already means an HTTP error, maybe a refused session: ask plain next and get a new one
+            if (es.readyState === EventSource.CLOSED) useBackendStore.setState({ session: null });
+
+            retryCount.current++;
+            if (retryCount.current >= 5) {
                 setError("NETWORK_ERROR");
                 setIsLoading(false);
             }
@@ -129,7 +135,7 @@ export function useEventQuery<T = any, I = T>(
                 }, 2000);
             }
         });
-    }, [city, endpoint, enabled]);
+    }, [city, endpoint, enabled, synced]);
 
     useEffect(() => {
         connect();
