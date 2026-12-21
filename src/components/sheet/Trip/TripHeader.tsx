@@ -2,7 +2,7 @@ import { Box, IconButton, Skeleton } from "@mui/material";
 import VehicleHeadsign from "@/sheet/Trip/TripHeadsign";
 import { Close, GpsFixed, GpsNotFixed } from "@mui/icons-material";
 import useGoBack from "@/hooks/useGoBack";
-import { ETrip, EVehicle } from "typings";
+import { EBrigadeRef, ETrip, EVehicle } from "typings";
 import useVehicleStore from "@/hooks/useVehicleStore";
 import TripMenu from "./TripMenu";
 import { useShallow } from "zustand/react/shallow";
@@ -25,7 +25,7 @@ export default () => {
             {trip || vehicle ? (
                 <VehicleHeadsign
                     route={(trip?.[ETrip.route] || vehicle?.[EVehicle.route])!}
-                    shortName={trip?.[ETrip.shortName]}
+                    shortName={trip?.[ETrip.brigade]?.[EBrigadeRef.shortName]}
                     headsign={trip?.[ETrip.headsign]}
                 />
             ) : (

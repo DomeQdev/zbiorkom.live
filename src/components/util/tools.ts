@@ -1,4 +1,5 @@
 import cities, { DEFAULT_TIMEZONE } from "cities";
+import { EBrigadeRef, EVehicle, Vehicle } from "typings";
 
 export const getTime = (time: number) => {
     return new Date(time).toLocaleTimeString("pl", {
@@ -136,6 +137,10 @@ export const parseVehicleId = (id: string) => {
         vehicleNumber: id.slice(underscoreIdx + 1),
     };
 };
+
+// what a vehicle carries after its line: its brigade's name, a train its number
+export const vehicleLabel = (vehicle: Vehicle): string =>
+    vehicle[EVehicle.brigade]?.[EBrigadeRef.name] || vehicle[EVehicle.brigade]?.[EBrigadeRef.shortName] || "";
 
 export const AlightType = {
     Regular: 1 << 0,

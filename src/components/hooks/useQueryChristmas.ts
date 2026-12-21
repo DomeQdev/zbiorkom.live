@@ -6,7 +6,7 @@ const LIVE_REFRESH = 15_000; // ms
 const LAST_SEEN_REFRESH = 5 * 60_000; // ms
 
 const getChristmas = async <T>(path: string, signal: AbortSignal): Promise<T> => {
-    const res = await fetch(`${Gay.base}/api6/${path}`, { signal });
+    const res = await fetch(`${Gay.base}/api6.1/${path}`, { signal });
     if (!res.ok) throw new Error(String(res.status));
 
     return res.json();
@@ -14,7 +14,7 @@ const getChristmas = async <T>(path: string, signal: AbortSignal): Promise<T> =>
 
 export const christmasKey = (city: string, id: string) => `${city}/${id}`;
 
-export const christmasPhotoUrl = (file: string) => `${Gay.base}/api6/christmasPhotos/${file}`;
+export const christmasPhotoUrl = (file: string) => `${Gay.base}/api6.1/christmasPhotos/${file}`;
 
 export const useQueryChristmasPages = () =>
     useQuery({

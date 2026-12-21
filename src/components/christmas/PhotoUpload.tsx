@@ -88,7 +88,10 @@ export default ({ page, vehicle: initialVehicle, onClose }: Props) => {
             body.append("description", description.trim());
             body.append("photo", blob, blob.type === "image/webp" ? "photo.webp" : "photo.jpg");
 
-            const res = await fetch(`${Gay.base}/api6/christmas/${page.id}/photos`, { method: "POST", body });
+            const res = await fetch(`${Gay.base}/api6.1/christmas/${page.id}/photos`, {
+                method: "POST",
+                body,
+            });
             if (!res.ok) {
                 setState((await res.json().catch(() => ({}))).error || "UNKNOWN_ERROR");
                 return;

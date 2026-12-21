@@ -1,7 +1,15 @@
 import { Box, ListItemButton, ListItemText } from "@mui/material";
 import VehicleHeadsign from "@/sheet/Trip/TripHeadsign";
 import VehicleDelay from "@/sheet/Trip/TripDelay";
-import { StopDeparture, EStopDeparture, ETrip, ERoute, EStopDepartureStatus, EStopTime } from "typings";
+import {
+    StopDeparture,
+    EStopDeparture,
+    ETrip,
+    ERoute,
+    EStopDepartureStatus,
+    EStopTime,
+    EBrigadeRef,
+} from "typings";
 import useTime from "@/hooks/useTime";
 import { getTime } from "@/util/tools";
 import { useNavigate, useParams } from "react-router-dom";
@@ -24,8 +32,8 @@ export default ({ departure }: { departure: StopDeparture }) => {
 
     const route = trip[ETrip.route];
     const headsign = trip[ETrip.headsign];
-    const shortName = trip[ETrip.shortName];
-    const brigade = trip[ETrip.brigade];
+    const shortName = trip[ETrip.brigade]?.[EBrigadeRef.shortName];
+    const brigade = trip[ETrip.brigade]?.[EBrigadeRef.name];
 
     const estimated = scheduled + delay;
     const hasDelay = Math.abs(delay) >= 59000;

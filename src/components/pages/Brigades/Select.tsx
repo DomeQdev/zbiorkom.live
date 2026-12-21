@@ -16,7 +16,7 @@ import RouteTag from "@/map/RouteTag";
 import { Trans, useTranslation } from "react-i18next";
 import Sticky from "@/ui/Sticky";
 import Helm from "@/util/Helm";
-import { EBrigade, ERoute } from "typings";
+import { EBrigade, EBrigadeRef, ERoute } from "typings";
 import { getBrigadeDays, useQueryBrigadeList } from "@/hooks/useQueryBrigades";
 import { getCityFromUrl, getCityTimezone, getTime } from "@/util/tools";
 import { useQueryRouteGraph } from "@/hooks/useQueryRoutes";
@@ -166,17 +166,19 @@ export default memo(() => {
                     {displayBrigades &&
                         brigades?.map((brigade) => (
                             <ListItemButton
-                                key={brigade[EBrigade.brigade]}
+                                key={brigade[EBrigade.brigade][EBrigadeRef.id]}
                                 component={Link}
                                 to={
-                                    `${brigade[EBrigade.brigade]}?date=${date}` +
+                                    `${brigade[EBrigade.brigade][EBrigadeRef.id]}?date=${date}` +
                                     (routeCity === city ? "" : `&city=${encodeURIComponent(routeCity)}`)
                                 }
                             >
                                 <ListItemText
                                     primary={
                                         <>
-                                            <span>{brigade[EBrigade.brigade]}</span>
+                                            {!!brigade[EBrigade.brigade][EBrigadeRef.name] && (
+                                                <span>{brigade[EBrigade.brigade][EBrigadeRef.name]}</span>
+                                            )}
 
                                             <Typography>
                                                 {[

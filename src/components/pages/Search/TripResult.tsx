@@ -1,6 +1,6 @@
 import VehicleHeadsign from "@/sheet/Trip/TripHeadsign";
 import { ListItemButton, ListItemText } from "@mui/material";
-import { ETrip, Trip } from "typings";
+import { EBrigadeRef, ETrip, Trip } from "typings";
 import { Link, useParams } from "react-router-dom";
 import { buildCitySuffix, getTime } from "@/util/tools";
 
@@ -38,7 +38,7 @@ export default ({ trip, borderTop, borderBottom }: Props) => {
                 primary={
                     <VehicleHeadsign
                         route={trip[ETrip.route]}
-                        shortName={trip[ETrip.shortName]}
+                        shortName={trip[ETrip.brigade]?.[EBrigadeRef.shortName]}
                         headsign={trip[ETrip.headsign]}
                         fontSize="0.92em"
                     />

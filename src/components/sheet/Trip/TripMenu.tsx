@@ -3,15 +3,20 @@ import { Build, EventNote, MoreVert, Report, Share } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import useVehicleStore from "@/hooks/useVehicleStore";
-import { EVehicle } from "typings";
+import { EBrigadeRef, ETrip, EVehicle } from "typings";
 import { useState } from "react";
 import TripLastPing from "./TripLastPing";
 import { useShallow } from "zustand/react/shallow";
 import { parseVehicleId, share } from "@/util/tools";
 
 export default () => {
-    const [vehicle, lastPing, alertCount] = useVehicleStore(
-        useShallow((state) => [state.vehicle, state.lastPing, state.alerts.length]),
+    const [vehicle, brigade, lastPing, alertCount] = useVehicleStore(
+        useShallow((state) => [
+            state.vehicle,
+            (state.trip?.[ETrip.brigade] ?? state.vehicle?.[EVehicle.brigade])?.[EBrigadeRef.id],
+            state.lastPing,
+            state.alerts.length,
+        ]),
     );
 
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -67,7 +72,7 @@ export default () => {
                     </MenuItem>
                 )}
 
-                {!!vehicle?.[EVehicle.brigade] && (
+                {!!brigade && (
                     <MenuItem
                         onClick={() =>
                             navigate(window.location.pathname + "/brigade" + window.location.search)

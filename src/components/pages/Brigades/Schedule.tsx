@@ -5,7 +5,7 @@ import { ArrowBack, Dangerous, Share } from "@mui/icons-material";
 import { Trans, useTranslation } from "react-i18next";
 import RouteTag from "@/map/RouteTag";
 import useGoBack from "@/hooks/useGoBack";
-import { ETrip, ERoute, Route } from "typings";
+import { EBrigadeRef, ETrip, ERoute, Route } from "typings";
 import RouteChip from "@/ui/RouteChip";
 import TripComponent from "./BrigadeTrip";
 import MultilineAlert from "./MultilineAlert";
@@ -85,6 +85,8 @@ export default ({ city, route, brigade }: Props) => {
         [i18n.language, city],
     );
 
+    const brigadeName = trips?.[0]?.[ETrip.brigade]?.[EBrigadeRef.name] || undefined;
+
     const updateScroll = () => {
         if (!listRef.current?.children.length || currentTripIndex === -1) return setShowScroll(false);
 
@@ -104,8 +106,11 @@ export default ({ city, route, brigade }: Props) => {
 
     return (
         <>
-            {route && brigade && (
-                <Helm variable="brigadeSchedule" dictionary={{ route: route[ERoute.name], brigade }} />
+            {route && brigadeName && (
+                <Helm
+                    variable="brigadeSchedule"
+                    dictionary={{ route: route[ERoute.name], brigade: brigadeName }}
+                />
             )}
 
             <Sticky scrollContainer={scrollContainer} element={elementRef}>
@@ -137,7 +142,7 @@ export default ({ city, route, brigade }: Props) => {
                             >
                                 <Trans i18nKey="brigadeSchedule" ns="Brigades">
                                     {route ? (
-                                        <RouteTag route={route} brigade={brigade} fontSize="0.8em" />
+                                        <RouteTag route={route} brigade={brigadeName} fontSize="0.8em" />
                                     ) : (
                                         "&nbsp;"
                                     )}
@@ -179,7 +184,7 @@ export default ({ city, route, brigade }: Props) => {
                 >
                     <Trans i18nKey="brigadeSchedule" ns="Brigades">
                         {route ? (
-                            <RouteTag route={route} brigade={brigade} fontSize="0.8em" />
+                            <RouteTag route={route} brigade={brigadeName} fontSize="0.8em" />
                         ) : (
                             <Skeleton variant="rectangular" width={56} height={28} sx={{ borderRadius: 1 }} />
                         )}

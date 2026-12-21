@@ -3,13 +3,14 @@ import Schedule from "./Schedule";
 import { Dialog } from "@mui/material";
 import useGoBack from "@/hooks/useGoBack";
 import useVehicleStore from "@/hooks/useVehicleStore";
-import { EVehicle } from "typings";
+import { EBrigadeRef, ETrip, EVehicle } from "typings";
+import { useShallow } from "zustand/react/shallow";
 import { getCityFromUrl } from "@/util/tools";
 
 import "./brigades.css";
 
 export default () => {
-    const vehicle = useVehicleStore((state) => state.vehicle);
+    const [trip, vehicle] = useVehicleStore(useShallow((state) => [state.trip, state.vehicle]));
     const { city } = useParams();
     const goBack = useGoBack();
 
@@ -22,8 +23,8 @@ export default () => {
         >
             <Schedule
                 city={getCityFromUrl(city)}
-                route={vehicle?.[EVehicle.route]}
-                brigade={vehicle?.[EVehicle.brigade]}
+                route={trip?.[ETrip.route] ?? vehicle?.[EVehicle.route]}
+                brigade={(trip?.[ETrip.brigade] ?? vehicle?.[EVehicle.brigade])?.[EBrigadeRef.id]}
             />
         </Dialog>
     );

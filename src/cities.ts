@@ -80,7 +80,7 @@ export const loadCities = async () => {
     let res: Response;
 
     try {
-        res = await timedFetch(`${Gay.base}/api6`, REQUEST_TIMEOUT);
+        res = await timedFetch(`${Gay.base}/api6.1`, REQUEST_TIMEOUT);
     } catch {
         throw new BackendError((await isOnline()) ? "server" : "network");
     }

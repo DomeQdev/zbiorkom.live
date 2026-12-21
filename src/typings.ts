@@ -65,11 +65,24 @@ export enum ERoute {
     color = 6,
 }
 
+// what a vehicle runs as, each "" when unknown
+export type BrigadeRef = [
+    shortName: string, // a train's number
+    name: string, // the brigade as riders know it, "" for a block chained from history
+    id: string, // opens the brigade's schedule
+];
+
+export enum EBrigadeRef {
+    shortName = 0,
+    name = 1,
+    id = 2,
+}
+
 export type Vehicle = [
     id: string,
     city: string,
     route: Route,
-    brigade: string,
+    brigade: BrigadeRef | null, // null when all three are ""
     location: Location,
     bearing: number,
     lastPing: number,
@@ -178,8 +191,7 @@ export type Trip = [
     city: string,
     route: Route,
     headsign: string,
-    brigade: string,
-    shortName: string,
+    brigade: BrigadeRef | null, // null when all three are ""
     description: [key: string, value: string][],
     firstStop?: [stopName: string, arrival: number],
     lastStop?: [stopName: string, departure: number],
@@ -192,11 +204,10 @@ export enum ETrip {
     route = 2,
     headsign = 3,
     brigade = 4,
-    shortName = 5,
-    description = 6,
-    firstStop = 7,
-    lastStop = 8,
-    distance = 9,
+    description = 5,
+    firstStop = 6,
+    lastStop = 7,
+    distance = 8,
 }
 
 export type TripStop = [id: string, name: string, location: Location, type: ETripStopType];
@@ -265,7 +276,11 @@ export enum EStopUpdate {
     alerts = 4,
 }
 
-export type Brigade = [brigade: string, numberOfTrips: number, runningHours: [start: number, end: number][]];
+export type Brigade = [
+    brigade: BrigadeRef,
+    numberOfTrips: number,
+    runningHours: [start: number, end: number][],
+];
 
 export enum EBrigade {
     brigade = 0,

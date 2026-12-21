@@ -11,7 +11,7 @@ import {
     useQueryChristmasPages,
 } from "@/hooks/useQueryChristmas";
 import RouteTag from "@/map/RouteTag";
-import { buildCitySuffix } from "@/util/tools";
+import { buildCitySuffix, vehicleLabel } from "@/util/tools";
 import { EVehicle } from "typings";
 import ChristmasLights from "./ChristmasLights";
 import ChristmasTree from "./ChristmasTree";
@@ -103,7 +103,7 @@ export default () => {
                                         <div className="xmas-row">
                                             <RouteTag
                                                 route={position[EVehicle.route]}
-                                                brigade={position[EVehicle.brigade] || undefined}
+                                                brigade={vehicleLabel(position) || undefined}
                                             />
                                             <b>{vehicle.headsign}</b>
                                         </div>

@@ -2,7 +2,7 @@ import VehicleHeadsign from "@/sheet/Trip/TripHeadsign";
 import { ListItemButton, ListItemText } from "@mui/material";
 import { ESearchVehicle, EVehicle, SearchItem } from "typings";
 import { Link } from "react-router-dom";
-import { parseVehicleId } from "@/util/tools";
+import { parseVehicleId, vehicleLabel } from "@/util/tools";
 
 type Props = {
     vehicle: NonNullable<SearchItem["vehicle"]>;
@@ -42,7 +42,7 @@ export default ({ vehicle, borderTop, borderBottom }: Props) => {
                     <VehicleHeadsign
                         route={position[EVehicle.route]}
                         headsign={vehicle[ESearchVehicle.headsign]}
-                        brigade={position[EVehicle.brigade]}
+                        brigade={vehicleLabel(position)}
                         fontSize="0.92em"
                     />
                 }

@@ -2,7 +2,7 @@ import { ArrowUpward } from "@mui/icons-material";
 import Icon from "@/ui/Icon";
 import { Marker } from "@vis.gl/react-maplibre";
 import { ERoute, EVehicle, Vehicle } from "typings";
-import { parseVehicleId } from "@/util/tools";
+import { parseVehicleId, vehicleLabel } from "@/util/tools";
 import ChristmasLights from "@/christmas/ChristmasLights";
 
 type Props = {
@@ -16,6 +16,7 @@ type Props = {
 export default ({ vehicle, showBrigade, showFleet, christmas, onClick }: Props) => {
     const { vehicleNumber } = parseVehicleId(vehicle[EVehicle.id]);
     const showFleetId = showFleet && !vehicleNumber.startsWith("_");
+    const label = vehicleLabel(vehicle);
 
     return (
         <Marker
@@ -75,7 +76,7 @@ export default ({ vehicle, showBrigade, showFleet, christmas, onClick }: Props) 
                 </svg>
                 <b>{vehicle[EVehicle.route][ERoute.name]}</b>
                 <span>
-                    {showBrigade && vehicle[EVehicle.brigade] ? `/${vehicle[EVehicle.brigade]}` : ""}
+                    {showBrigade && label ? `/${label}` : ""}
                     {showFleetId ? `/${vehicleNumber}` : ""}
                 </span>
             </div>

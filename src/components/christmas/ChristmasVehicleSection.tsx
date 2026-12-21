@@ -11,7 +11,7 @@ import {
 import RouteTag from "@/map/RouteTag";
 import Execution from "@/pages/Executions/Execution";
 import DayPicker from "@/ui/DayPicker";
-import { buildCitySuffix } from "@/util/tools";
+import { buildCitySuffix, vehicleLabel } from "@/util/tools";
 import { ChristmasLastSeen, ChristmasVehicle, EExecution, ERoute, EVehicle } from "typings";
 import PhotoCarousel from "./PhotoCarousel";
 import { lastSeenText } from "./status";
@@ -77,7 +77,7 @@ export default ({ vehicle, lastSeen, mapCity, onAddPhoto }: Props) => {
                         <div className="xmas-row">
                             <RouteTag
                                 route={position[EVehicle.route]}
-                                brigade={position[EVehicle.brigade] || undefined}
+                                brigade={vehicleLabel(position) || undefined}
                             />
                             <b>{vehicle.headsign}</b>
                         </div>

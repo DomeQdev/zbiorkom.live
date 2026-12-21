@@ -55,7 +55,7 @@ export function useEventQuery<T = any, I = T>(
         setIsLoading(true);
         setError(undefined);
 
-        const url = `${Gay.base}/api6/${city}/${endpoint}`;
+        const url = `${Gay.base}/api6.1/${city}/${endpoint}`;
         const es = new EventSource(url);
         esRef.current = es;
 
