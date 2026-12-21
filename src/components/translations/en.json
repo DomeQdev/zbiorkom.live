@@ -56,7 +56,8 @@
     "Brigades": {
         "selectBrigade": "Choose the brigade of route <0></0>",
         "brigadeSchedule": "Schedule of brigade <0></0>",
-        "trips": "{{tripsLength}} trips",
+        "trips_one": "{{count}} trip",
+        "trips_other": "{{count}} trips",
         "travelTime": "Travel time: {{time}}",
         "clickForTrip": "Click to see the trip",
         "operatedBy": "Operated by vehicle #{{vehicle}}",

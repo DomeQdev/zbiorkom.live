@@ -1,4 +1,5 @@
 import {
+    Box,
     DialogContent,
     DialogTitle,
     IconButton,
@@ -13,10 +14,11 @@ import useGoBack from "@/hooks/useGoBack";
 import { ArrowBack, Dangerous } from "@mui/icons-material";
 import { Link, useParams } from "react-router-dom";
 import RouteTag from "@/map/RouteTag";
+import BrigadeTrips from "./BrigadeTrips";
 import { Trans, useTranslation } from "react-i18next";
 import Sticky from "@/ui/Sticky";
 import Helm from "@/util/Helm";
-import { EBrigade, EBrigadeRef, ERoute } from "typings";
+import { Brigade, EBrigade, EBrigadeListTrip, EBrigadeRef, ERoute } from "typings";
 import { getBrigadeDays, useQueryBrigadeList } from "@/hooks/useQueryBrigades";
 import { getCityFromUrl, getCityTimezone, getTime } from "@/util/tools";
 import { useQueryRouteGraph } from "@/hooks/useQueryRoutes";
@@ -42,6 +44,15 @@ export default memo(() => {
     const { data: routeData } = useQueryRouteGraph({ city: routeCity, route: route! });
 
     const displayBrigades = !!(brigades && routeData);
+
+    // brigades without a name come in no order a rider knows, so by when each one sets off
+    const sortedBrigades = useMemo(() => {
+        if (!brigades?.every((brigade) => !brigade[EBrigade.brigade][EBrigadeRef.name]))
+            return brigades ?? [];
+
+        const start = (brigade: Brigade) => brigade[EBrigade.trips][0][EBrigadeListTrip.start];
+        return [...brigades].sort((a, b) => start(a) - start(b));
+    }, [brigades]);
 
     return (
         <>
@@ -164,44 +175,48 @@ export default memo(() => {
                     }}
                 >
                     {displayBrigades &&
-                        brigades?.map((brigade) => (
-                            <ListItemButton
-                                key={brigade[EBrigade.brigade][EBrigadeRef.id]}
-                                component={Link}
-                                to={
-                                    `${brigade[EBrigade.brigade][EBrigadeRef.id]}?date=${date}` +
-                                    (routeCity === city ? "" : `&city=${encodeURIComponent(routeCity)}`)
-                                }
-                            >
-                                <ListItemText
-                                    primary={
-                                        <>
-                                            {!!brigade[EBrigade.brigade][EBrigadeRef.name] && (
-                                                <span>{brigade[EBrigade.brigade][EBrigadeRef.name]}</span>
-                                            )}
+                        sortedBrigades.map((brigade) => {
+                            const [, name, id] = brigade[EBrigade.brigade];
+                            const summary = (
+                                <Typography color="text.secondary">
+                                    {[
+                                        t("trips", { count: brigade[EBrigade.numberOfTrips] }),
+                                        // Split shifts come back as several periods, so each
+                                        // one gets its own range instead of a single span.
+                                        brigade[EBrigade.runningHours]
+                                            .map(([start, end]) => `${getTime(start)} – ${getTime(end)}`)
+                                            .join(", "),
+                                    ].join(" · ")}
+                                </Typography>
+                            );
 
-                                            <Typography>
-                                                {[
-                                                    t("trips", {
-                                                        tripsLength: brigade[EBrigade.numberOfTrips],
-                                                    }),
-                                                    // Split shifts come back as several periods, so each
-                                                    // one gets its own range instead of a single span.
-                                                    brigade[EBrigade.runningHours]
-                                                        ?.map(
-                                                            ([start, end]) =>
-                                                                `${getTime(start)} – ${getTime(end)}`,
-                                                        )
-                                                        .join(", "),
-                                                ]
-                                                    .filter(Boolean)
-                                                    .join(" · ")}
-                                            </Typography>
-                                        </>
+                            return (
+                                <ListItemButton
+                                    key={id}
+                                    component={Link}
+                                    to={
+                                        `${id}?date=${date}` +
+                                        (routeCity === city ? "" : `&city=${encodeURIComponent(routeCity)}`)
                                     }
-                                />
-                            </ListItemButton>
-                        ))}
+                                >
+                                    {name ? (
+                                        <ListItemText
+                                            primary={
+                                                <>
+                                                    <span>{name}</span>
+                                                    {summary}
+                                                </>
+                                            }
+                                        />
+                                    ) : (
+                                        <Box sx={{ flex: 1, minWidth: 0, paddingTop: 1, paddingBottom: 0.5 }}>
+                                            <BrigadeTrips trips={brigade[EBrigade.trips]} />
+                                            <Box sx={{ marginTop: 0.75 }}>{summary}</Box>
+                                        </Box>
+                                    )}
+                                </ListItemButton>
+                            );
+                        })}
 
                     {displayBrigades && !brigades?.length && <Alert Icon={Dangerous} title={t("noDuty")} />}
 

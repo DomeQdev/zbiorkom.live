@@ -58,7 +58,10 @@
     "Brigades": {
         "selectBrigade": "Wybierz brygadę dla linii <0></0>",
         "brigadeSchedule": "Rozkład brygady <0></0>",
-        "trips": "{{tripsLength}} kursów",
+        "trips_one": "{{count}} kurs",
+        "trips_few": "{{count}} kursy",
+        "trips_many": "{{count}} kursów",
+        "trips_other": "{{count}} kursów",
         "travelTime": "Czas przejazdu: {{time}}",
         "clickForTrip": "Kliknij, aby zobaczyć kurs",
         "operatedBy": "Realizowany przez pojazd #{{vehicle}}",

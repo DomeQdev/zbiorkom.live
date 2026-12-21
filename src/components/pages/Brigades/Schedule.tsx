@@ -8,6 +8,7 @@ import useGoBack from "@/hooks/useGoBack";
 import { EBrigadeRef, ETrip, ERoute, Route } from "typings";
 import RouteChip from "@/ui/RouteChip";
 import TripComponent from "./BrigadeTrip";
+import BrigadeTripTag from "./BrigadeTripTag";
 import MultilineAlert from "./MultilineAlert";
 import Helm from "@/util/Helm";
 import ScrollButton from "./ScrollButton";
@@ -87,6 +88,18 @@ export default ({ city, route, brigade }: Props) => {
 
     const brigadeName = trips?.[0]?.[ETrip.brigade]?.[EBrigadeRef.name] || undefined;
 
+    const firstTrip = trips?.[0];
+    const titleTag = !route ? null : firstTrip && !brigadeName ? (
+        <BrigadeTripTag
+            route={firstTrip[ETrip.route]}
+            direction={firstTrip[ETrip.direction]!}
+            start={firstTrip[ETrip.firstStop]![1]}
+            fontSize="0.8em"
+        />
+    ) : (
+        <RouteTag route={route} brigade={brigadeName} fontSize="0.8em" />
+    );
+
     const updateScroll = () => {
         if (!listRef.current?.children.length || currentTripIndex === -1) return setShowScroll(false);
 
@@ -141,11 +154,7 @@ export default ({ city, route, brigade }: Props) => {
                                 }}
                             >
                                 <Trans i18nKey="brigadeSchedule" ns="Brigades">
-                                    {route ? (
-                                        <RouteTag route={route} brigade={brigadeName} fontSize="0.8em" />
-                                    ) : (
-                                        "&nbsp;"
-                                    )}
+                                    {titleTag ?? "&nbsp;"}
                                 </Trans>
                             </span>
                         </div>
@@ -183,9 +192,7 @@ export default ({ city, route, brigade }: Props) => {
                     }}
                 >
                     <Trans i18nKey="brigadeSchedule" ns="Brigades">
-                        {route ? (
-                            <RouteTag route={route} brigade={brigadeName} fontSize="0.8em" />
-                        ) : (
+                        {titleTag ?? (
                             <Skeleton variant="rectangular" width={56} height={28} sx={{ borderRadius: 1 }} />
                         )}
                     </Trans>

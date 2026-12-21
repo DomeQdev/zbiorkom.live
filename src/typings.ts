@@ -196,6 +196,7 @@ export type Trip = [
     firstStop?: [stopName: string, arrival: number],
     lastStop?: [stopName: string, departure: number],
     distance?: number,
+    direction?: number, // the feed's direction_id
 ];
 
 export enum ETrip {
@@ -208,6 +209,7 @@ export enum ETrip {
     firstStop = 6,
     lastStop = 7,
     distance = 8,
+    direction = 9,
 }
 
 export type TripStop = [id: string, name: string, location: Location, type: ETripStopType];
@@ -276,16 +278,26 @@ export enum EStopUpdate {
     alerts = 4,
 }
 
+export type BrigadeListTrip = [route: Route, direction: number, start: number];
+
+export enum EBrigadeListTrip {
+    route = 0,
+    direction = 1,
+    start = 2,
+}
+
 export type Brigade = [
     brigade: BrigadeRef,
     numberOfTrips: number,
     runningHours: [start: number, end: number][],
+    trips: BrigadeListTrip[], // in the order driven
 ];
 
 export enum EBrigade {
     brigade = 0,
     numberOfTrips = 1,
     runningHours = 2,
+    trips = 3,
 }
 
 export type BrigadeTrip = [
